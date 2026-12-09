@@ -170,9 +170,11 @@ function Decks() {
         {/* Wyszukiwanie i filtrowanie talii */}
         {decks.length > 0 && (
           <section
-            className="flex flex-col gap-4 rounded-2xl
-              border border-solid border-app-border
-              bg-app-surface p-5 shadow-sm"
+            className="grid min-w-0 grid-cols-1 gap-4 rounded-2xl
+    border border-solid border-app-border
+    bg-app-surface p-4 shadow-sm sm:p-5
+    xl:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)]
+    xl:items-end"
           >
             <label className="flex flex-col gap-2">
               <span className="text-sm font-medium text-app-muted">
@@ -201,7 +203,7 @@ function Decks() {
               </div>
             </label>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Filtrowanie według języka */}
               <label className="flex flex-col gap-2">
                 <span className="text-sm font-medium text-app-muted">
@@ -245,7 +247,8 @@ function Decks() {
 
             <div
               className="flex flex-wrap items-center
-                justify-between gap-3"
+  justify-between gap-3 border-0 border-t
+  border-solid border-app-border pt-3 xl:col-span-2"
             >
               <p aria-live="polite" className="text-sm text-app-muted">
                 {t("decks.results", {
