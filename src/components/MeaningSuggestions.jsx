@@ -1,5 +1,3 @@
-// Pobieranie, tłumacznie, filtrowanie i wyświetlanie podpowiedzi
-
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle, Sparkles, Plus } from "lucide-react";
@@ -25,10 +23,9 @@ function MeaningSuggestions({ word, language, onSelect }) {
     let active = true;
 
     searchMeanings(word, language, targetLanguage)
-      .then((items) => {
+      .then((data) => {
         if (active) {
-          setSuggestions(items);
-          setError("");
+          setSuggestions(data);
         }
       })
       .catch(() => {
@@ -50,74 +47,135 @@ function MeaningSuggestions({ word, language, onSelect }) {
   if (isLoading) {
     return (
       <div
+        role="status"
         className="flex items-center gap-2
-          rounded-xl bg-app-bg p-3 text-sm text-app-muted"
+          rounded-xl border border-solid border-app-border
+          bg-app-surface p-4 text-sm text-app-muted"
       >
-        <LoaderCircle size={16} className="animate-spin" />
+        <LoaderCircle
+          size={18}
+          className="animate-spin text-brand
+            motion-reduce:animate-none"
+        />
+
         {t("cards.loadingSuggestions")}
       </div>
     );
   }
 
   if (error) {
-    return <p className="text-sm text-app-muted">{t(error)}</p>;
+    return (
+      <div
+        role="alert"
+        className="rounded-xl border border-solid
+          border-app-border p-4 text-sm text-red-600"
+      >
+        {t(error)}
+      </div>
+    );
   }
 
   if (suggestions.length === 0) {
-    return <p className="text-sm text-app-muted">{t("cards.noSuggestions")}</p>;
+    return (
+      <div className="p-3 text-sm text-app-muted">
+        {t("cards.noSuggestions")}
+      </div>
+    );
   }
+
+  const source = suggestions[0].source;
 
   return (
     <div
       className="overflow-hidden rounded-xl
-        border border-solid border-app-border"
+        border border-solid border-app-border
+        bg-app-surface shadow-sm"
     >
       <header
-        className="flex items-center gap-2
-          bg-brand/5 px-4 py-3 text-sm
-          font-medium text-brand"
+        className="flex flex-wrap items-center gap-2
+          border-0 border-b border-solid
+          border-app-border p-3"
       >
-        <Sparkles size={16} />
+        <Sparkles size={16} className="text-brand" />
 
-        {t("cards.suggestedMeanings")}
-        {" · "}
-        {t(`languages.${targetLanguage}`)}
+        <span className="text-sm font-semibold text-app-text">
+          {t("cards.suggestedMeanings")}
+        </span>
+
+        <span
+          className="rounded-md bg-brand/10
+            px-2 py-1 text-xs text-brand"
+        >
+          {t(`languages.${targetLanguage}`)}
+        </span>
       </header>
 
-      {suggestions.map((item) => (
-        <button
-          key={item.meaning}
-          type="button"
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => onSelect(item)}
-          className="flex w-full items-center gap-3
-            border-0 border-b border-solid border-app-border
-            bg-app-surface p-4 text-left
-            last:border-b-0 hover:bg-brand/5"
-        >
-          <span className="flex-1 font-medium text-app-text">
-            {item.meaning}
-          </span>
-
-          <Plus size={18} className="shrink-0 text-brand" />
-        </button>
-      ))}
-
-      {suggestions[0]?.source?.url && (
-        <footer
-          className="bg-app-bg px-4 py-2
-            text-xs text-app-muted"
-        >
-          <a
-            href={suggestions[0].source.url}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:underline"
+      <div className="max-h-80 overflow-y-auto p-2">
+        {suggestions.map((item) => (
+          <button
+            key={JSON.stringify([item.meaning, item.partOfSpeech])}
+            type="button"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => onSelect(item)}
+            className="flex w-full items-center
+              justify-between gap-3 rounded-lg
+              border-0 bg-transparent p-3 text-left
+              transition-colors hover:bg-app-bg"
           >
-            {t("dictionary.source")}: {suggestions[0].source.label}
-          </a>
-        </footer>
-      )}
+            <div className="flex min-w-0 flex-col gap-1">
+              <span
+                lang={targetLanguage}
+                className="font-semibold wrap-break-words
+                  text-app-text"
+              >
+                {item.meaning}
+              </span>
+
+              {item.partOfSpeech && (
+                <span className="text-xs font-medium text-brand">
+                  {t(`partsOfSpeech.${item.partOfSpeech}`, {
+                    defaultValue: item.partOfSpeech,
+                  })}
+                </span>
+              )}
+
+              {item.definition && (
+                <span
+                  lang="en"
+                  className="text-xs leading-relaxed
+                    wrap-break-words text-app-muted"
+                >
+                  {item.definition}
+                </span>
+              )}
+
+              {item.source.label === "Google Translate" && (
+                <span className="text-xs text-app-muted">
+                  {t("dictionary.machineTranslation")}
+                </span>
+              )}
+            </div>
+
+            <Plus size={18} className="shrink-0 text-brand" />
+          </button>
+        ))}
+      </div>
+
+      <footer
+        className="border-0 border-t border-solid
+          border-app-border p-3 text-xs text-app-muted"
+      >
+        {t("dictionary.source")}:{" "}
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noreferrer"
+          className="text-brand hover:underline"
+        >
+          {source.label}
+        </a>
+        {source.license && <span> · {source.license}</span>}
+      </footer>
     </div>
   );
 }
