@@ -112,3 +112,10 @@ body {
 :root[data-theme="dark"] .text-red-600 {
   color: #fca5a5;
 }
+:root[data-theme="dark"] .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .text-red-700 {
+  color: #fca5a5;
+}

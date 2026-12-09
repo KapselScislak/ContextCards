@@ -1,5 +1,3 @@
-// Elementy odpowiedzialne za wynik wyszukiwania
-
 import { useTranslation } from "react-i18next";
 import WordEntry from "./WordEntry";
 import PronunciationButton from "../PronunciationButton";
@@ -8,13 +6,24 @@ import FavoriteButton from "../FavoriteButton";
 function DictionaryResult({ result }) {
   const { t } = useTranslation();
 
+  const language = result.entries[0].language.code;
+
+  const source = {
+    label: "Wiktionary",
+    url: result.source?.url,
+    license: result.source?.license?.name,
+  };
+
   return (
     <section
-      className="flex flex-col gap-6 rounded-2xl
+      className="flex min-w-0 flex-col gap-6 rounded-2xl
         border border-solid border-app-border
         bg-app-surface p-4 shadow-sm sm:p-8"
     >
-      <header className="flex flex-col gap-2">
+      <header
+        className="flex flex-col gap-3 border-0
+          border-b border-solid border-app-border pb-6"
+      >
         <span
           className="text-xs font-semibold uppercase
             tracking-widest text-brand"
@@ -22,36 +31,33 @@ function DictionaryResult({ result }) {
           {t("dictionary.results")}
         </span>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <h2 className="text-4xl font-bold wrap-break-words text-app-text">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2
+            className="min-w-0 text-3xl font-bold
+              wrap-break-words text-app-text sm:text-4xl"
+          >
             {result.word}
           </h2>
 
-          <PronunciationButton
-            word={result.word}
-            language={result.entries[0].language.code}
-          />
+          <div className="flex shrink-0 items-center gap-2">
+            <PronunciationButton word={result.word} language={language} />
 
-          <div className="ml-auto">
-            <FavoriteButton
-              word={result.word}
-              language={result.entries[0].language.code}
-            />
+            <FavoriteButton word={result.word} language={language} />
           </div>
         </div>
+
+        <span className="text-sm text-app-muted">
+          {t(`languages.${language}`)}
+        </span>
       </header>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         {result.entries.map((entry, index) => (
           <WordEntry
             key={index}
             entry={entry}
             word={result.word}
-            source={{
-              label: "Wiktionary",
-              url: result.source?.url,
-              license: result.source?.license?.name,
-            }}
+            source={source}
           />
         ))}
       </div>

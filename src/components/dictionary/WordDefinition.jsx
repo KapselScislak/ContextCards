@@ -1,5 +1,3 @@
-// Pojedyncza definicja słowa
-
 import { useTranslation } from "react-i18next";
 import TranslatableText from "./TranslatableText";
 import WordRelations from "./WordRelations";
@@ -20,10 +18,17 @@ function WordDefinition({ sense, language, word, source }) {
   ];
 
   const examples = sense.examples ?? [];
+  const subsenses = sense.subsenses ?? [];
 
   return (
-    <li className="pl-1 leading-relaxed text-app-text">
-      <div className="flex flex-col gap-3">
+    <li
+      className="min-w-0 border-0 border-b border-solid
+        border-app-border pb-5 pl-1 leading-relaxed
+        wrap-break-words text-app-text
+        last:border-b-0 last:pb-0
+        marker:font-semibold marker:text-app-muted"
+    >
+      <div className="flex min-w-0 flex-col gap-4">
         <TranslatableText
           key={`definition:${targetLanguage}:${sense.definition}`}
           text={sense.definition}
@@ -33,13 +38,15 @@ function WordDefinition({ sense, language, word, source }) {
 
         {wordTranslations.length > 0 && (
           <div
-            className="rounded-lg bg-brand/5 px-3 py-2
+            className="rounded-lg border border-solid
+              border-brand/20 bg-brand/5 px-3 py-2.5
               text-sm text-brand"
           >
-            <span className="font-semibold">
-              {t("dictionary.wordTranslation")}:
-            </span>{" "}
-            {wordTranslations.join(", ")}
+            <span className="mb-1 block text-xs font-semibold">
+              {t("dictionary.wordTranslation")}
+            </span>
+
+            <span className="font-medium">{wordTranslations.join(", ")}</span>
           </div>
         )}
 
@@ -47,8 +54,8 @@ function WordDefinition({ sense, language, word, source }) {
 
         {examples.length > 0 && (
           <div
-            className="flex flex-col gap-3 rounded-xl
-              bg-app-bg p-4"
+            className="flex min-w-0 flex-col gap-4
+              rounded-xl bg-app-bg p-3 sm:p-4"
           >
             <h4
               className="m-0 text-xs font-semibold uppercase
@@ -60,7 +67,9 @@ function WordDefinition({ sense, language, word, source }) {
             {examples.map((example, index) => (
               <div
                 key={`${index}:${language}:${targetLanguage}:${example}`}
-                className="text-sm italic text-app-muted"
+                className="min-w-0 border-0 border-l-2
+                  border-solid border-brand/40 pl-3
+                  text-sm text-app-muted"
               >
                 <TranslatableText
                   text={example}
@@ -72,20 +81,23 @@ function WordDefinition({ sense, language, word, source }) {
           </div>
         )}
 
-        <CreateCardLink
-          word={word}
-          language={language}
-          meaning={wordTranslations.join(", ")}
-          source={source}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <CreateCardLink
+            word={word}
+            language={language}
+            meaning={wordTranslations.join(", ")}
+            source={source}
+          />
+        </div>
       </div>
-      {(sense.subsenses ?? []).length > 0 && (
+
+      {subsenses.length > 0 && (
         <ol
-          className="mt-4 mb-0 flex list-[lower-alpha]
-      flex-col gap-4 border-0 border-l-2
-      border-solid border-app-border pl-6"
+          className="mt-5 mb-0 flex list-[lower-alpha]
+            flex-col gap-4 border-0 border-l-2
+            border-solid border-app-border pl-5 sm:pl-6"
         >
-          {sense.subsenses.map((subsense, index) => (
+          {subsenses.map((subsense, index) => (
             <WordDefinition
               key={index}
               sense={subsense}

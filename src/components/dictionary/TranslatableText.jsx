@@ -1,5 +1,3 @@
-// Tekst płumaczony wykorzystywany do definicji i przykładowych zdań
-
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Languages, LoaderCircle } from "lucide-react";
@@ -17,7 +15,7 @@ function TranslatableText({ text, from, to }) {
     if (isLoading) return;
 
     if (translation) {
-      setIsVisible(!isVisible);
+      setIsVisible((previous) => !previous);
       return;
     }
 
@@ -30,7 +28,7 @@ function TranslatableText({ text, from, to }) {
       setTranslation(data);
       setIsVisible(true);
     } catch (error) {
-      if (error.message.startsWith("errors.")) {
+      if (error.message?.startsWith("errors.")) {
         setError(error.message);
       } else {
         setError("errors.translation");
@@ -41,27 +39,34 @@ function TranslatableText({ text, from, to }) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <p>{text}</p>
+    <div className="flex min-w-0 flex-col items-start gap-2">
+      <p className="max-w-full wrap-break-words" lang={from}>
+        {text}
+      </p>
 
       {from !== to && (
         <button
           type="button"
           onClick={handleTranslate}
           disabled={isLoading}
-          className="inline-flex items-center gap-2 rounded-lg
+          aria-expanded={isVisible}
+          aria-busy={isLoading}
+          className="inline-flex min-h-9 max-w-full
+            items-center gap-2 rounded-lg
             border border-solid border-app-border
             bg-app-surface px-3 py-1.5 text-xs font-medium
-            text-brand transition-colors hover:bg-app-bg
+            text-brand transition-colors hover:bg-brand/5
             disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? (
             <LoaderCircle
               size={14}
-              className="animate-spin motion-reduce:animate-none"
+              aria-hidden="true"
+              className="shrink-0 animate-spin
+                motion-reduce:animate-none"
             />
           ) : (
-            <Languages size={14} />
+            <Languages size={14} className="shrink-0" aria-hidden="true" />
           )}
 
           {isLoading
@@ -74,14 +79,17 @@ function TranslatableText({ text, from, to }) {
 
       {isVisible && translation && (
         <div
-          className="w-full rounded-lg border-0 border-l-2
-            border-solid border-brand bg-brand/5 p-3"
+          className="w-full min-w-0 rounded-lg
+            border-0 border-l-2 border-solid
+            border-brand bg-brand/5 p-3"
         >
-          <span className="text-xs font-medium text-app-muted">
+          <span className="text-xs font-semibold text-app-muted">
             {t("dictionary.machineTranslation")}
           </span>
 
-          <p className="mt-1 text-sm text-app-text">{translation}</p>
+          <p lang={to} className="mt-1 text-sm wrap-break-words text-app-text">
+            {translation}
+          </p>
         </div>
       )}
 
