@@ -52,6 +52,8 @@
   --color-text: #0f172a;
   --color-text-muted: #64748b;
   --color-border: #e2e8f0;
+  --color-primary-soft: #eef2ff;
+  --color-primary-text: #4338ca;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -88,6 +90,8 @@ body {
   --color-text: #f1f5f9;
   --color-text-muted: #94a3b8;
   --color-border: #334155;
+  --color-primary-soft: rgba(99, 102, 241, 0.15);
+  --color-primary-text: #a5b4fc;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
