@@ -1,4 +1,4 @@
-const BASE_URL = "https://api.mymemory.translated.net/get";
+const BASE_URL = "https://translate.googleapis.com/translate_a/single";
 
 const translationCache = new Map();
 
@@ -15,13 +15,12 @@ export async function translateText(text, from, to) {
     return translationCache.get(cacheKey);
   }
 
-  if (new TextEncoder().encode(normalizedText).length > 500) {
-    throw new Error("errors.translationTooLong");
-  }
-
   const params = new URLSearchParams({
+    client: "gtx",
+    sl: from,
+    tl: to,
+    dt: "t",
     q: normalizedText,
-    langpair: `${from}|${to}`,
   });
 
   const response = await fetch(`${BASE_URL}?${params}`, {
@@ -34,14 +33,18 @@ export async function translateText(text, from, to) {
 
   const data = await response.json();
 
-  if (
-    Number(data.responseStatus) !== 200 ||
-    !data.responseData?.translatedText
-  ) {
+  if (!Array.isArray(data?.[0])) {
     throw new Error("errors.translation");
   }
 
-  const translation = data.responseData.translatedText;
+  const translation = data[0]
+    .map((item) => item?.[0] ?? "")
+    .join("")
+    .trim();
+
+  if (!translation) {
+    throw new Error("errors.translation");
+  }
 
   translationCache.set(cacheKey, translation);
 

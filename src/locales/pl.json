@@ -159,7 +159,8 @@
     "suggestedMeanings": "Sugerowane tłumaczenia",
     "loadingSuggestions": "Pobieranie tłumaczeń...",
     "suggestionsError": "Nie udało się pobrać podpowiedzi. Wpisz własne tłumaczenie.",
-    "noSuggestions": "Brak pasujących tłumaczeń."
+    "noSuggestions": "Brak pasujących tłumaczeń.",
+    "checkTranslation": "Sprawdź w Google Translate"
   },
   "library": {
     "title": "Biblioteka",

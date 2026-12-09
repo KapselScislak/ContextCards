@@ -5,6 +5,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { useDecks } from "../context/DecksContext";
+import { getTargetLanguage } from "../services/meaningSuggestionsApi";
 import { SUPPORTED_LANGUAGES } from "../constants/language";
 import PageHeader from "../components/PageHeader";
 import { Save } from "lucide-react";
@@ -40,6 +41,20 @@ function CreateCard() {
     newDeckName: "",
   });
 
+  const targetLanguage = getTargetLanguage(
+    form.language,
+    i18n.resolvedLanguage || "pl",
+  );
+
+  const googleTranslateUrl =
+    "https://translate.google.com/?" +
+    new URLSearchParams({
+      sl: form.language,
+      tl: targetLanguage,
+      text: form.word.trim(),
+      op: "translate",
+    });
+
   const [error, setError] = useState("");
 
   const [showWordSuggestions, setShowWordSuggestions] = useState(false);
@@ -68,6 +83,10 @@ function CreateCard() {
 
     if (name === "word" || name === "language") {
       setShowMeaningSuggestions(false);
+      setSource(null);
+    }
+
+    if (name === "meaning") {
       setSource(null);
     }
 
@@ -280,6 +299,18 @@ function CreateCard() {
             autoComplete="off"
             required
           />
+
+          {form.word.trim() && (
+            <a
+              href={googleTranslateUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-fit text-xs font-medium
+      text-brand hover:underline"
+            >
+              {t("cards.checkTranslation")}
+            </a>
+          )}
 
           {showMeaningSuggestions && form.word.trim() && (
             <MeaningSuggestions

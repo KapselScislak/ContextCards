@@ -167,7 +167,8 @@
     "swipeLeft": "Swipe left — I know",
     "swipeRight": "Review — swipe right",
     "successRate": "Known flashcards",
-    "reviewedCards": "Flashcards reviewed: {{count}}"
+    "reviewedCards": "Flashcards reviewed: {{count}}",
+    "checkTranslation": "Check in Google Translate"
   },
   "library": {
     "title": "Library",
