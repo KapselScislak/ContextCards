@@ -247,5 +247,8 @@
     "fr": "French",
     "it": "Italian",
     "pl": "Polish"
+  },
+  "common": {
+    "loadingPage": "Loading page..."
   }
 }
