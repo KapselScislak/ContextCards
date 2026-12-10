@@ -2,11 +2,15 @@ import { useTranslation } from "react-i18next";
 import TranslatableText from "./TranslatableText";
 import WordRelations from "./WordRelations";
 import CreateCardLink from "../CreateCardLink";
+import { getTargetLanguage } from "../../services/meaningSuggestionsApi";
 
 function WordDefinition({ sense, language, word, source }) {
   const { t, i18n } = useTranslation();
 
-  const targetLanguage = i18n.resolvedLanguage || "pl";
+  const targetLanguage = getTargetLanguage(
+    language,
+    i18n.resolvedLanguage || "pl",
+  );
 
   const wordTranslations = [
     ...new Set(

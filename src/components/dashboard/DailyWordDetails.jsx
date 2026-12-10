@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
+import { getTargetLanguage } from "../../services/meaningSuggestionsApi";
 import { searchWord } from "../../services/dictionaryApi";
 import TranslatableText from "../dictionary/TranslatableText";
 import CreateCardLink from "../CreateCardLink";
@@ -27,7 +28,10 @@ function DailyWordDetails({ item }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
 
-  const targetLanguage = i18n.resolvedLanguage || "pl";
+  const targetLanguage = getTargetLanguage(
+    item.language,
+    i18n.resolvedLanguage || "pl",
+  );
 
   const { word, language, definition } = item;
 
