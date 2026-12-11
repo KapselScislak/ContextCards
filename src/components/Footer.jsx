@@ -5,10 +5,12 @@ import { useTranslation } from "react-i18next";
 import "../styles/footer.css";
 
 const FOOTER_LINKS = [
-  { path: "/", label: "dashboard.title" },
-  { path: "/decks", label: "decks.title" },
-  { path: "/library", label: "library.title" },
-  { path: "/study", label: "study.title" },
+  { path: "/", label: "navigation.dashboard" },
+  { path: "/favorites", label: "navigation.favorites" },
+  { path: "/decks", label: "navigation.decks" },
+  { path: "/library", label: "navigation.library" },
+  { path: "/study", label: "navigation.study" },
+  { path: "/statistics", label: "navigation.statistics" },
 ];
 
 const SOURCES = [
@@ -33,6 +35,8 @@ const SOURCES = [
     url: "https://www.deepl.com/",
   },
 ];
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
   const { t } = useTranslation();
@@ -79,7 +83,7 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} ContextCards</span>
+        <span>© {CURRENT_YEAR} ContextCards</span>
 
         <span>{t("footer.project")} · v1.0</span>
       </div>
