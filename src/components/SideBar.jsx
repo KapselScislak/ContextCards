@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   Brain,
   ChartNoAxesCombined,
   GraduationCap,
@@ -19,11 +18,6 @@ const navigationItems = [
     label: "navigation.dashboard",
     path: "/",
     icon: LayoutDashboard,
-  },
-  {
-    label: "navigation.dictionary",
-    path: "/dictionary",
-    icon: BookOpen,
   },
   {
     label: "navigation.favorites",
@@ -87,7 +81,7 @@ function SideBar() {
         </nav>
       </div>
 
-      <div className="sidebar-footer">
+      <div className="sidebar-footer flex flex-col gap-5">
         <div className="flex flex-col gap-4">
           <LanguageSwitcher />
           <ThemeSwitcher />
@@ -95,6 +89,7 @@ function SideBar() {
 
         <div className="sidebar-tip">
           <GraduationCap size={24} />
+
           <p>{t("sidebar.tipTitle")}</p>
           <span>{t("sidebar.tipDescription")}</span>
 

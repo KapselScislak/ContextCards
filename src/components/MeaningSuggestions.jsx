@@ -151,7 +151,7 @@ function MeaningSuggestions({ word, language, onSelect }) {
 
               {item.source.label === "DeepL" && (
                 <span className="text-xs text-app-muted">
-                  {t("dictionary.machineTranslation")}
+                  {t("vocabulary.machineTranslation")}
                 </span>
               )}
             </div>
@@ -165,7 +165,7 @@ function MeaningSuggestions({ word, language, onSelect }) {
         className="border-0 border-t border-solid
           border-app-border p-3 text-xs text-app-muted"
       >
-        {t("dictionary.source")}:{" "}
+        {t("vocabulary.source")}:{" "}
         <a
           href={source.url}
           target="_blank"

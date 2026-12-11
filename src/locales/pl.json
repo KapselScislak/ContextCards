@@ -2,7 +2,6 @@
   "navigation": {
     "workspace": "Menu główne",
     "dashboard": "Pulpit",
-    "dictionary": "Słownik",
     "favorites": "Ulubione",
     "decks": "Moje talie",
     "library": "Biblioteka",
@@ -26,10 +25,10 @@
     "heroLabel": "TWOJA PODRÓŻ JĘZYKOWA",
     "heroTitle": "Każde słowo otwiera nowe możliwości.",
     "heroDescription": "Odkrywaj nowe słownictwo, twórz własne fiszki i zamieniaj wiedzę w postępy.",
-    "heroButton": "Odkryj słownik",
+    "heroButton": "Rozpocznij naukę",
     "quickActions": "Szybkie akcje",
-    "discoverTitle": "Odkrywaj słowa",
-    "discoverDescription": "Poznawaj definicje, synonimy i wymowę.",
+    "discoverTitle": "Twórz własne fiszki",
+    "discoverDescription": "Zapisuj nowe słowa i ich tłumaczenia w swoich taliach.",
     "decksTitle": "Zarządzaj taliami",
     "decksDescription": "Organizuj fiszki i dostosuj naukę do swoich potrzeb."
   },
@@ -50,31 +49,20 @@
       "collocation": "Kolokacja",
       "idiom": "Idiom"
     },
-    "openDictionary": "Otwórz w słowniku",
     "skip": "Pokaż kolejne",
     "loading": "Wyszukiwanie nowego słowa...",
     "exhausted": "Poznałeś już wszystkie dostępne hasła w tej kategorii.",
     "loadError": "Nie udało się wczytać bazy słownictwa.",
     "definitionError": "Nie udało się pobrać definicji. Spróbuj kolejnego słowa.",
-    "noDefinition": "Brak dostępnej definicji."
+    "noDefinition": "Brak dostępnej definicji.",
+    "noVocabulary": "Brak dostępnego słownictwa dla wybranych ustawień.",
+    "unavailable": "niedostępne"
   },
-  "dictionary": {
-    "title": "Słownik",
-    "description": "Odkrywaj nowe słowa i ucz się ich użycia.",
-    "placeholder": "Wpisz słowo...",
-    "search": "Szukaj",
-    "searching": "Wyszukiwanie...",
-    "loading": "Wyszukujemy Twoje słowo...",
-    "emptyTitle": "Odkryj coś nowego",
-    "emptyDescription": "Wyszukaj słowo, aby poznać jego znaczenie, wymowę i zastosowanie.",
-    "wordLabel": "ANGIELSKIE SŁOWO",
-    "synonyms": "Synonimy",
-    "antonyms": "Antonimy",
+  "vocabulary": {
+    "loading": "Pobieranie informacji o słowie...",
     "source": "Źródło",
     "pronunciation": "Wymowa słowa {{word}}",
     "learningLanguage": "Język nauki",
-    "results": "Wyniki wyszukiwania",
-    "searchLabel": "Wyszukaj słowo",
     "suggestions": "Podpowiedzi słów",
     "wordTranslation": "Tłumaczenie słowa",
     "translate": "Przetłumacz",
@@ -96,14 +84,15 @@
   },
   "favorites": {
     "title": "Ulubione słówka",
-    "description": "Wszystkie zapisane słowa w jednym miejscu.",
+    "description": "Zachowuj interesujące słowa i wracaj do nich podczas nauki.",
     "add": "Dodaj do ulubionych",
     "remove": "Usuń z ulubionych",
-    "open": "Otwórz w słowniku",
     "count": "Zapisane słowa",
     "emptyTitle": "Nie masz jeszcze ulubionych słów",
-    "emptyDescription": "Wyszukaj słowo w słowniku i kliknij serduszko, aby je tutaj zapisać.",
-    "goToDictionary": "Przejdź do słownika"
+    "emptyDescription": "Dodaj interesujące słówka dnia do ulubionych, aby móc wrócić do nich później.",
+    "goToDashboard": "Przejdź do pulpitu",
+    "meaning": "Znaczenie",
+    "noMeaning": "Znaczenie niedostępne"
   },
   "decks": {
     "title": "Moje talie",
@@ -168,7 +157,6 @@
     "addDeck": "Dodaj do moich talii",
     "imported": "Już dodano"
   },
-
   "study": {
     "title": "Nauka",
     "description": "Ucz się słówek i powtarzaj swoje fiszki.",

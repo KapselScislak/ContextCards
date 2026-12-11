@@ -9,7 +9,7 @@ function WordSuggestions({ suggestions, onSelect }) {
       className="absolute top-full left-0 right-0 z-20 mt-2 m-0
         list-none rounded-xl border border-solid border-app-border
         bg-app-surface p-1.5 shadow-lg max-h-80 overflow-y-auto"
-      aria-label={t("dictionary.suggestions")}
+      aria-label={t("vocabulary.suggestions")}
     >
       {suggestions.map((word) => (
         <li key={word}>

@@ -8,7 +8,6 @@ import Dashboard from "./pages/Dashboard";
 
 import "./App.css";
 
-const Dictionary = lazy(() => import("./pages/Dictionary"));
 const Favorites = lazy(() => import("./pages/Favorites"));
 const Decks = lazy(() => import("./pages/Decks"));
 const Library = lazy(() => import("./pages/Library"));
@@ -37,7 +36,6 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="dictionary" element={<Dictionary />} />
           <Route path="favorites" element={<Favorites />} />
           <Route path="decks" element={<Decks />} />
           <Route path="library" element={<Library />} />

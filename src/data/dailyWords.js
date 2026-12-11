@@ -160,8 +160,6 @@ export function selectDailyWord(
   const current = history.current[key];
 
   if (!skip && current?.date === today) {
-    if (current.id === null) return null;
-
     const savedWord = vocabulary.find((item) => getWordId(item) === current.id);
 
     if (savedWord) return savedWord;

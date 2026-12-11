@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import {
   Coffee,
   GraduationCap,
@@ -23,7 +22,6 @@ const CATEGORY_ICONS = {
 function Library() {
   const { t } = useTranslation();
   const { decks, createDeck } = useDecks();
-  const navigate = useNavigate();
 
   function isImported(libraryDeck) {
     return decks.some(
@@ -48,7 +46,6 @@ function Library() {
 
     createDeck(deck.name, cards, deck.id);
 
-    navigate("/decks");
   }
 
   return (

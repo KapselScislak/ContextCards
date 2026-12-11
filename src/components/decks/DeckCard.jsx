@@ -51,7 +51,7 @@ function DeckCard({ card, deckId }) {
           className="w-fit max-w-full wrap-break-words
             text-xs text-brand hover:underline"
         >
-          {t("dictionary.source")}: {card.source.label}
+          {t("vocabulary.source")}: {card.source.label}
           {card.source.license ? ` · ${card.source.license}` : ""}
         </a>
       )}

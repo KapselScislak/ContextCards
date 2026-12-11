@@ -75,8 +75,8 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
       animationRef.current = animate(x, targetX, {
         type: "tween",
-        duration: 0.3,
-        ease: "easeOut",
+        duration: 0.55,
+        ease: "easeInOut",
         onComplete: () => onAnswer(known),
       });
     },

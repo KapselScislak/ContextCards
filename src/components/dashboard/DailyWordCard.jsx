@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import { Sparkles, BookOpen, SkipForward, LoaderCircle } from "lucide-react";
+import { Sparkles, SkipForward, LoaderCircle } from "lucide-react";
 
 import { SUPPORTED_LANGUAGES } from "../../constants/language";
 
@@ -12,8 +11,6 @@ import {
   selectDailyWord,
 } from "../../data/dailyWords";
 
-import PronunciationButton from "../PronunciationButton";
-import FavoriteButton from "../FavoriteButton";
 import DailyWordDetails from "./DailyWordDetails";
 
 const STORAGE_KEY = "contextcards-daily-word-settings";
@@ -23,6 +20,13 @@ const DEFAULT_SETTINGS = {
   level: "advanced",
   type: "all",
 };
+
+function isTypeAvailable(level, type) {
+  return !(
+    level === "advanced" &&
+    (type === "phrasal" || type === "collocation")
+  );
+}
 
 function loadSettings() {
   try {
@@ -39,7 +43,10 @@ function loadSettings() {
     ) {
       return {
         ...saved,
-        type: saved.language === "en" ? saved.type : "all",
+        type:
+          saved.language === "en" && isTypeAvailable(saved.level, saved.type)
+            ? saved.type
+            : "all",
       };
     }
   } catch {
@@ -131,7 +138,13 @@ function DailyWordContent({ language, level, type }) {
 
   if (!item) {
     return (
-      <p className="py-6 text-sm text-app-muted">{t("dailyWord.exhausted")}</p>
+      <p className="py-6 text-sm text-app-muted">
+        {t(
+          vocabulary.length === 0
+            ? "dailyWord.noVocabulary"
+            : "dailyWord.exhausted",
+        )}
+      </p>
     );
   }
 
@@ -156,41 +169,9 @@ function DailyWordContent({ language, level, type }) {
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <h3
-          className="text-3xl font-bold
-          wrap-break-words text-app-text"
-        >
-          {item.word}
-        </h3>
-
-        <PronunciationButton word={item.word} language={item.language} />
-
-        <div className="ml-auto">
-          <FavoriteButton word={item.word} language={item.language} />
-        </div>
-      </div>
-
       <DailyWordDetails key={`${item.language}:${item.word}`} item={item} />
 
       <div className="flex flex-wrap gap-3">
-        <Link
-          to={{
-            pathname: "/dictionary",
-            search: `?${new URLSearchParams({
-              word: item.word,
-              language: item.language,
-            })}`,
-          }}
-          className="inline-flex items-center gap-2
-            rounded-xl bg-brand px-4 py-3 text-sm
-            font-medium text-white transition-colors
-            hover:bg-brand-hover"
-        >
-          <BookOpen size={18} />
-          {t("dailyWord.openDictionary")}
-        </Link>
-
         <button
           type="button"
           onClick={handleSkip}
@@ -260,7 +241,7 @@ function DailyWordCard() {
             htmlFor="daily-language"
             className="text-sm font-medium text-app-muted"
           >
-            {t("dictionary.learningLanguage")}
+            {t("vocabulary.learningLanguage")}
           </label>
 
           <select
@@ -295,12 +276,17 @@ function DailyWordCard() {
             id="daily-level"
             value={level}
             className={selectClass}
-            onChange={(event) =>
+            onChange={(event) => {
+              const nextLevel = event.target.value;
+
               setSettings((previous) => ({
                 ...previous,
-                level: event.target.value,
-              }))
-            }
+                level: nextLevel,
+                type: isTypeAvailable(nextLevel, previous.type)
+                  ? previous.type
+                  : "all",
+              }));
+            }}
           >
             {LEVELS.map((item) => (
               <option key={item} value={item}>
@@ -331,8 +317,15 @@ function DailyWordCard() {
               }
             >
               {TYPES.map((item) => (
-                <option key={item} value={item}>
+                <option
+                  key={item}
+                  value={item}
+                  disabled={!isTypeAvailable(level, item)}
+                >
                   {t(`dailyWord.types.${item}`)}
+                  {!isTypeAvailable(level, item)
+                    ? ` — ${t("dailyWord.unavailable")}`
+                    : ""}
                 </option>
               ))}
             </select>

@@ -2,7 +2,6 @@
   "navigation": {
     "workspace": "Workspace",
     "dashboard": "Dashboard",
-    "dictionary": "Dictionary",
     "favorites": "Favorites",
     "decks": "My Decks",
     "library": "Library",
@@ -26,10 +25,10 @@
     "heroLabel": "YOUR LEARNING JOURNEY",
     "heroTitle": "Every word opens a new door.",
     "heroDescription": "Discover new vocabulary, create your own flashcards and turn knowledge into progress.",
-    "heroButton": "Explore dictionary",
+    "heroButton": "Start studying",
     "quickActions": "Quick actions",
-    "discoverTitle": "Discover words",
-    "discoverDescription": "Explore definitions, synonyms and pronunciation.",
+    "discoverTitle": "Create your own flashcards",
+    "discoverDescription": "Save new words and their translations in your decks.",
     "decksTitle": "Manage your decks",
     "decksDescription": "Organize your flashcards and personalize your learning."
   },
@@ -50,31 +49,20 @@
       "collocation": "Collocation",
       "idiom": "Idiom"
     },
-    "openDictionary": "Open in dictionary",
     "skip": "Show another",
     "loading": "Finding a new word...",
     "exhausted": "You have seen all available entries in this category.",
     "loadError": "Could not load the vocabulary dataset.",
     "definitionError": "Could not load the definition. Try another word.",
-    "noDefinition": "No definition available."
+    "noDefinition": "No definition available.",
+    "noVocabulary": "No vocabulary available for the selected settings.",
+    "unavailable": "unavailable"
   },
-  "dictionary": {
-    "title": "Dictionary",
-    "description": "Discover new words and learn how to use them.",
-    "placeholder": "Enter a word...",
-    "search": "Search",
-    "searching": "Searching...",
-    "loading": "Looking up your word...",
-    "emptyTitle": "Discover something new",
-    "emptyDescription": "Search for a word to explore its meanings, pronunciation and usage.",
-    "wordLabel": "ENGLISH WORD",
-    "synonyms": "Synonyms",
-    "antonyms": "Antonyms",
+  "vocabulary": {
+    "loading": "Loading word information...",
     "source": "Source",
     "pronunciation": "Pronunciation of {{word}}",
     "learningLanguage": "Learning language",
-    "results": "Search results",
-    "searchLabel": "Search for a word",
     "suggestions": "Word suggestions",
     "wordTranslation": "Word translation",
     "translate": "Translate",
@@ -96,14 +84,15 @@
   },
   "favorites": {
     "title": "Favorite words",
-    "description": "All your saved words in one place.",
+    "description": "Save interesting words and return to them while learning.",
     "add": "Add to favorites",
     "remove": "Remove from favorites",
-    "open": "Open in dictionary",
     "count": "Saved words",
     "emptyTitle": "You don't have any favorite words yet",
-    "emptyDescription": "Search for a word in the dictionary and click the heart to save it here.",
-    "goToDictionary": "Go to dictionary"
+    "emptyDescription": "Add interesting daily words to your favorites so you can return to them later.",
+    "goToDashboard": "Go to dashboard",
+    "meaning": "Meaning",
+    "noMeaning": "Meaning unavailable"
   },
   "decks": {
     "title": "My decks",
@@ -160,14 +149,6 @@
     "loadingSuggestions": "Loading translations...",
     "suggestionsError": "Could not load suggestions. Enter your own translation.",
     "noSuggestions": "No matching translations.",
-    "direction": "Study direction",
-    "wordFirst": "Word → translation",
-    "meaningFirst": "Translation → word",
-    "changeDirection": "Change study direction",
-    "swipeLeft": "Swipe left — I know",
-    "swipeRight": "Review — swipe right",
-    "successRate": "Known flashcards",
-    "reviewedCards": "Flashcards reviewed: {{count}}",
     "checkTranslation": "Check in Google Translate"
   },
   "library": {
@@ -176,7 +157,6 @@
     "addDeck": "Add to my decks",
     "imported": "Already added"
   },
-
   "study": {
     "title": "Study",
     "description": "Learn vocabulary and review your flashcards.",

@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 
 import {
   ArrowRight,
-  BookOpen,
   Layers,
   Copy,
   Heart,
@@ -18,12 +17,6 @@ import { useDecks } from "../context/DecksContext";
 import { useFavorites } from "../context/FavoritesContext";
 
 const QUICK_ACTIONS = [
-  {
-    path: "/dictionary",
-    icon: BookOpen,
-    title: "dashboard.discoverTitle",
-    description: "dashboard.discoverDescription",
-  },
   {
     path: "/decks",
     icon: Layers,
@@ -92,8 +85,8 @@ function Dashboard() {
 
           <p>{t("dashboard.heroDescription")}</p>
 
-          <Link to="/dictionary" className="hero-button">
-            {t("dashboard.heroButton")}
+          <Link to="/study" className="hero-button">
+            {t("navigation.study")}
             <ArrowRight size={18} />
           </Link>
         </section>

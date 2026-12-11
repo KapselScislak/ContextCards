@@ -54,8 +54,8 @@ function PronunciationButton({ word, language }) {
         type="button"
         onClick={handleSpeak}
         disabled={!isSupported}
-        title={t("dictionary.pronunciation", { word })}
-        aria-label={t("dictionary.pronunciation", { word })}
+        title={t("vocabulary.pronunciation", { word })}
+        aria-label={t("vocabulary.pronunciation", { word })}
         className="inline-flex size-11 items-center justify-center
           rounded-xl border-0 bg-brand/10 text-brand
           transition-colors hover:bg-brand hover:text-white

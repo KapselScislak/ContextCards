@@ -40,13 +40,17 @@ function FavoritesProvider({ children }) {
     return favorites.some((favorite) => favorite.id === id);
   }
 
-  function toggleFavorite(word, language) {
+  function toggleFavorite(word, language, details = {}) {
     const id = getFavoriteId(word, language);
 
     const newFavorite = {
       id,
       word,
       language,
+      meaning: details.meaning || "",
+      meaningLanguage: details.meaningLanguage || "en",
+      phonetic: details.phonetic || "",
+      source: details.source || null,
       createdAt: Date.now(),
     };
 

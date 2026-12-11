@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Languages, LoaderCircle } from "lucide-react";
-import { translateText } from "../../services/translationApi";
+import { translateText } from "../services/translationApi";
 
-function TranslatableText({ text, from, to }) {
+function TranslatableText({ text, from, to, showOriginal = true }) {
   const { t } = useTranslation();
 
   const [translation, setTranslation] = useState("");
@@ -40,9 +40,11 @@ function TranslatableText({ text, from, to }) {
 
   return (
     <div className="flex min-w-0 flex-col items-start gap-2">
-      <p className="max-w-full wrap-break-words" lang={from}>
-        {text}
-      </p>
+      {showOriginal && (
+        <p className="max-w-full wrap-break-words" lang={from}>
+          {text}
+        </p>
+      )}
 
       {from !== to && (
         <button
@@ -70,10 +72,10 @@ function TranslatableText({ text, from, to }) {
           )}
 
           {isLoading
-            ? t("dictionary.translating")
+            ? t("vocabulary.translating")
             : isVisible
-              ? t("dictionary.hideTranslation")
-              : t("dictionary.translate")}
+              ? t("vocabulary.hideTranslation")
+              : t("vocabulary.translate")}
         </button>
       )}
 
@@ -84,7 +86,7 @@ function TranslatableText({ text, from, to }) {
             border-brand bg-brand/5 p-3"
         >
           <span className="text-xs font-semibold text-app-muted">
-            {t("dictionary.machineTranslation")}
+            {t("vocabulary.machineTranslation")}
           </span>
 
           <p lang={to} className="mt-1 text-sm wrap-break-words text-app-text">

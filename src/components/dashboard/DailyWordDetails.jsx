@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
-import { getTargetLanguage } from "../../services/meaningSuggestionsApi";
+
 import { searchWord } from "../../services/dictionaryApi";
-import TranslatableText from "../dictionary/TranslatableText";
+
+import TranslatableText from "../TranslatableText";
+import WordTranslation from "../WordTranslation";
 import CreateCardLink from "../CreateCardLink";
+import FavoriteButton from "../FavoriteButton";
+import PronunciationButton from "../PronunciationButton";
 
 function findDefinition(senses) {
   for (const sense of senses) {
@@ -28,10 +32,7 @@ function DailyWordDetails({ item }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
 
-  const targetLanguage = getTargetLanguage(
-    item.language,
-    i18n.resolvedLanguage || "pl",
-  );
+  const targetLanguage = i18n.resolvedLanguage || "pl";
 
   const { word, language, definition } = item;
 
@@ -61,36 +62,24 @@ function DailyWordDetails({ item }) {
     };
   }, [word, language, definition]);
 
-  if (error) {
-    return (
-      <p className="text-sm text-red-600" role="alert">
-        {t(error)}
-      </p>
-    );
-  }
+  const isLoading = !definition && !result && !error;
 
-  if (!definition && !result) {
-    return (
-      <div
-        className="flex items-center gap-3
-        py-4 text-sm text-app-muted"
-        role="status"
-      >
-        <LoaderCircle
-          size={20}
-          className="animate-spin text-brand
-            motion-reduce:animate-none"
-        />
-        {t("dictionary.loading")}
-      </div>
-    );
-  }
+  const entries = result?.entries ?? [];
 
-  const sense = result
-    ? findDefinition(result.entries.flatMap((entry) => entry.senses ?? []))
-    : null;
+  const entry =
+    entries.find((item) => findDefinition(item.senses ?? [])) ?? entries[0];
 
-  const displayedDefinition = definition || sense?.definition;
+  const sense = findDefinition(entry?.senses ?? []);
+
+  const displayedDefinition = definition || sense?.definition || "";
+
+  const phonetic =
+    entries
+      .flatMap((entry) => entry.pronunciations ?? [])
+      .find(
+        (pronunciation) =>
+          pronunciation.type === "ipa" && pronunciation.text?.trim(),
+      )?.text || "";
 
   const example =
     item.example ||
@@ -98,28 +87,101 @@ function DailyWordDetails({ item }) {
       (example) => typeof example === "string" && example.trim(),
     );
 
-  if (!displayedDefinition) {
-    return (
-      <p className="text-sm text-app-muted">{t("dailyWord.noDefinition")}</p>
-    );
-  }
+  const translatedMeaning =
+    language !== targetLanguage
+      ? sense?.translations?.find(
+          (translation) =>
+            translation.language?.code === targetLanguage &&
+            translation.word?.trim(),
+        )?.word || ""
+      : "";
+
+  const meaning = translatedMeaning || displayedDefinition;
+
+  const meaningLanguage = translatedMeaning ? targetLanguage : "en";
+
+  const source = result
+    ? {
+        label: "Wiktionary",
+        url: result.source?.url,
+        license: result.source?.license?.name,
+        licenseUrl: result.source?.license?.url,
+      }
+    : definition
+      ? {
+          label: item.type === "word" ? "LingvoBerry" : "EnglishCue",
+          url: item.source,
+          license: item.type === "word" ? "CC BY-SA 4.0" : "CC BY 4.0",
+        }
+      : null;
 
   return (
     <div className="flex flex-col gap-4">
-      <TranslatableText
-        key={`definition:${targetLanguage}`}
-        text={displayedDefinition}
-        from="en"
-        to={targetLanguage}
-      />
+      <div className="flex flex-wrap items-center gap-3">
+        <h3
+          className="min-w-0 text-3xl font-bold
+            wrap-break-words text-app-text"
+        >
+          {word}
+        </h3>
+
+        <PronunciationButton word={word} language={language} />
+
+        <div className="ml-auto">
+          <FavoriteButton
+            word={word}
+            language={language}
+            disabled={isLoading}
+            details={{
+              meaning,
+              meaningLanguage,
+              phonetic,
+              source,
+            }}
+          />
+        </div>
+      </div>
+
+      {phonetic && <p className="text-sm text-app-muted">{phonetic}</p>}
+
+      <WordTranslation word={word} language={language} />
+
+      {isLoading ? (
+        <div
+          className="flex items-center gap-3
+            py-4 text-sm text-app-muted"
+          role="status"
+        >
+          <LoaderCircle
+            size={20}
+            className="animate-spin text-brand
+              motion-reduce:animate-none"
+          />
+
+          {t("vocabulary.loading")}
+        </div>
+      ) : error ? (
+        <p className="text-sm text-red-600" role="alert">
+          {t(error)}
+        </p>
+      ) : displayedDefinition ? (
+        <TranslatableText
+          key={`definition:${targetLanguage}`}
+          text={displayedDefinition}
+          from="en"
+          to={targetLanguage}
+        />
+      ) : (
+        <p className="text-sm text-app-muted">{t("dailyWord.noDefinition")}</p>
+      )}
 
       {example && (
         <div className="rounded-xl bg-app-bg p-4">
           <h4
             className="mt-0 mb-2 text-xs font-semibold
-            uppercase tracking-wide text-app-muted"
+              uppercase tracking-wide text-app-muted"
           >
-            {t("dictionary.examples")}
+            {t("vocabulary.examples")}
           </h4>
 
           <TranslatableText
@@ -132,29 +194,17 @@ function DailyWordDetails({ item }) {
       )}
 
       <CreateCardLink
-        word={item.word}
-        language={item.language}
-        meaning=""
-        source={
-          result
-            ? {
-                label: "Wiktionary",
-                url: result.source?.url,
-                license: result.source?.license?.name,
-              }
-            : {
-                label: "EnglishCue",
-                url: item.source,
-                license: "CC BY 4.0",
-              }
-        }
+        word={word}
+        language={language}
+        meaning={meaningLanguage === targetLanguage ? meaning : ""}
+        source={source}
       />
 
       <div
         className="flex flex-wrap gap-2
-        text-xs text-app-muted"
+          text-xs text-app-muted"
       >
-        <span>{t("dictionary.source")}:</span>
+        <span>{t("vocabulary.source")}:</span>
 
         <a
           href={item.source}
