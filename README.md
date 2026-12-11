@@ -4,6 +4,8 @@ ContextCards to wielojęzyczna aplikacja edukacyjna do nauki słownictwa za pomo
 
 **Wersja online:** [contextcards-five.vercel.app](https://contextcards-five.vercel.app)
 
+**Nagranie funkcjonalności:** [link do nagrania](https://drive.google.com/file/d/1Zwu7hoMrv_LIydVcrv3U9dSfDycgGOiC/view?usp=sharing)
+
 ## Funkcjonalności
 
 - **Słówko dnia** – losowanie słownictwa na podstawie języka, grupy poziomów i rodzaju wyrażenia. Historia ogranicza powtarzanie poznanych słów, a przycisk pomijania pozwala wylosować następne.
