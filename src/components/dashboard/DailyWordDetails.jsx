@@ -107,7 +107,13 @@ function DailyWordDetails({ item }) {
             word={word}
             language={language}
             disabled={isLoading}
-            details={{ meaning, meaningLanguage, phonetic, source }}
+            details={{
+              meaning,
+              meaningLanguage,
+              phonetic,
+              source,
+              level: item.level,
+            }}
           />
         </div>
       </div>

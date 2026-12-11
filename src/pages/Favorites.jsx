@@ -60,6 +60,15 @@ function Favorites() {
                   >
                     <div className="favorite-card-header">
                       <div className="favorite-word">
+                        {favorite.level && (
+                          <span
+                            className="mb-2 inline-flex rounded-md
+                            bg-brand/10 px-2.5 py-1 text-xs
+                            font-semibold text-brand"
+                          >
+                            {favorite.level}
+                          </span>
+                        )}
                         <h3 lang={favorite.language}>{favorite.word}</h3>
                         {favorite.phonetic && (
                           <p className="favorite-phonetic">

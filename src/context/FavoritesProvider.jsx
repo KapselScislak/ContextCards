@@ -52,6 +52,7 @@ function FavoritesProvider({ children }) {
       phonetic: details.phonetic || "",
       source: details.source || null,
       createdAt: Date.now(),
+      level: details.level || null,
     };
 
     setFavorites((previousFavorites) => {

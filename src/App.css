@@ -717,3 +717,33 @@
     transform: none;
   }
 }
+
+/* Vertical mobile navigation */
+
+@media (max-width: 768px) {
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .nav-item {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    white-space: normal;
+  }
+
+  .nav-item-active::before {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+}
