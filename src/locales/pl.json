@@ -149,7 +149,8 @@
     "loadingSuggestions": "Pobieranie tłumaczeń...",
     "suggestionsError": "Nie udało się pobrać podpowiedzi. Wpisz własne tłumaczenie.",
     "noSuggestions": "Brak pasujących tłumaczeń.",
-    "checkTranslation": "Sprawdź w Google Translate"
+    "checkTranslation": "Sprawdź w Google Translate",
+    "privacyNotice": "Nie wpisuj danych osobowych ani poufnych informacji. Podpowiedzi tłumaczeń korzystają z usługi DeepL."
   },
   "library": {
     "title": "Biblioteka",

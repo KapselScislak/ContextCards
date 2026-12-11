@@ -184,10 +184,7 @@ function CreateCard() {
         description={t("cards.description")}
       />
 
-      <form
-        onSubmit={handleSubmit}
-        className="collection-panel card-editor"
-      >
+      <form onSubmit={handleSubmit} className="collection-panel card-editor">
         <label className="collection-field">
           <span className="collection-label">
             {t("vocabulary.learningLanguage")}
@@ -215,12 +212,16 @@ function CreateCard() {
             }
           }}
         >
-          <label
-            htmlFor="card-word"
-            className="collection-label"
-          >
+          <label htmlFor="card-word" className="collection-label">
             {t("cards.word")} *
           </label>
+
+          <p
+            id="card-privacy-notice"
+            className="text-xs leading-relaxed text-app-muted"
+          >
+            {t("cards.privacyNotice")}
+          </p>
 
           <input
             id="card-word"
@@ -238,14 +239,13 @@ function CreateCard() {
               }
             }}
             autoComplete="off"
+            aria-describedby="card-privacy-notice"
             className={`${inputClass} card-editor-word-input`}
             required
           />
 
           {showWordSuggestions && wordSuggestions.length > 0 && (
-            <div
-              className="card-editor-suggestions"
-            >
+            <div className="card-editor-suggestions">
               {wordSuggestions.map((word) => (
                 <button
                   key={word}
@@ -274,10 +274,7 @@ function CreateCard() {
             }
           }}
         >
-          <label
-            htmlFor="card-meaning"
-            className="collection-label"
-          >
+          <label htmlFor="card-meaning" className="collection-label">
             {t("cards.meaning")} *
           </label>
 
@@ -318,9 +315,7 @@ function CreateCard() {
         </div>
 
         <label className="collection-field">
-          <span className="collection-label">
-            {t("cards.deck")}
-          </span>
+          <span className="collection-label">{t("cards.deck")}</span>
 
           <select
             name="deckId"
@@ -341,9 +336,7 @@ function CreateCard() {
 
         {form.deckId === "new" && !isEditing && (
           <label className="collection-field">
-            <span className="collection-label">
-              {t("decks.name")} *
-            </span>
+            <span className="collection-label">{t("decks.name")} *</span>
 
             <input
               name="newDeckName"
@@ -364,10 +357,7 @@ function CreateCard() {
         )}
 
         <div className="collection-actions card-editor-actions">
-          <button
-            type="submit"
-            className="primary-button"
-          >
+          <button type="submit" className="primary-button">
             <Save size={18} />
             {t(isEditing ? "cards.saveChanges" : "cards.save")}
           </button>

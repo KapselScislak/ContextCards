@@ -149,7 +149,8 @@
     "loadingSuggestions": "Loading translations...",
     "suggestionsError": "Could not load suggestions. Enter your own translation.",
     "noSuggestions": "No matching translations.",
-    "checkTranslation": "Check in Google Translate"
+    "checkTranslation": "Check in Google Translate",
+    "privacyNotice": "Do not enter personal or confidential information. Translation suggestions use the DeepL service."
   },
   "library": {
     "title": "Library",
