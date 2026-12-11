@@ -86,7 +86,7 @@ function TranslatableText({ text, from, to, showOriginal = true }) {
             border-brand bg-brand/5 p-3"
         >
           <span className="text-xs font-semibold text-app-muted">
-            {t("vocabulary.machineTranslation")}
+            {t("vocabulary.machineTranslation")} · DeepL
           </span>
 
           <p lang={to} className="mt-1 text-sm wrap-break-words text-app-text">

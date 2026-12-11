@@ -151,7 +151,7 @@ function MeaningSuggestions({ word, language, onSelect }) {
 
               {item.source.label === "DeepL" && (
                 <span className="text-xs text-app-muted">
-                  {t("vocabulary.machineTranslation")}
+                  {t("vocabulary.machineTranslation")} · DeepL
                 </span>
               )}
             </div>
