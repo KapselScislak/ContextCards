@@ -11,6 +11,8 @@ import PageHeader from "../components/PageHeader";
 import { Save } from "lucide-react";
 import MeaningSuggestions from "../components/MeaningSuggestions";
 import { useWordSuggestions } from "../hooks/useWordSuggestions";
+import "../styles/collections.css";
+import "../styles/deck-editor.css";
 
 function CreateCard() {
   const { t, i18n } = useTranslation();
@@ -157,21 +159,17 @@ function CreateCard() {
     navigate("/decks");
   }
 
-  const inputClass =
-    "w-full min-h-12 rounded-xl border border-solid " +
-    "border-app-border bg-app-surface px-4 py-3 " +
-    "text-app-text focus:border-brand focus:outline-none";
+  const inputClass = "collection-input";
 
   if (isEditing && !existingCard) {
     return (
-      <div className="flex flex-col gap-4">
+      <div className="collection-empty">
         <p className="text-app-muted">{t("cards.notFound")}</p>
 
         <button
           type="button"
           onClick={() => navigate("/decks")}
-          className="w-fit rounded-xl border-0
-          bg-brand px-4 py-3 text-white"
+          className="primary-button"
         >
           {t("cards.backToDecks")}
         </button>
@@ -188,12 +186,10 @@ function CreateCard() {
 
       <form
         onSubmit={handleSubmit}
-        className="flex max-w-3xl flex-col gap-5 rounded-2xl
-          border border-solid border-app-border
-          bg-app-surface p-5 shadow-sm sm:p-8"
+        className="collection-panel card-editor"
       >
-        <label className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-app-muted">
+        <label className="collection-field">
+          <span className="collection-label">
             {t("vocabulary.learningLanguage")}
           </span>
 
@@ -212,7 +208,7 @@ function CreateCard() {
         </label>
 
         <div
-          className="relative flex flex-col gap-2"
+          className="collection-field card-editor-word-field"
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               setShowWordSuggestions(false);
@@ -221,13 +217,14 @@ function CreateCard() {
         >
           <label
             htmlFor="card-word"
-            className="text-sm font-medium text-app-muted"
+            className="collection-label"
           >
             {t("cards.word")} *
           </label>
 
           <input
             id="card-word"
+            lang={form.language}
             name="word"
             value={form.word}
             onChange={(event) => {
@@ -241,16 +238,13 @@ function CreateCard() {
               }
             }}
             autoComplete="off"
-            className={inputClass}
+            className={`${inputClass} card-editor-word-input`}
             required
           />
 
           {showWordSuggestions && wordSuggestions.length > 0 && (
             <div
-              className="absolute top-full z-20 mt-1
-      w-full overflow-hidden rounded-xl
-      border border-solid border-app-border
-      bg-app-surface shadow-lg"
+              className="card-editor-suggestions"
             >
               {wordSuggestions.map((word) => (
                 <button
@@ -258,9 +252,7 @@ function CreateCard() {
                   type="button"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => handleSelectWord(word)}
-                  className="block w-full border-0
-            bg-app-surface px-4 py-3 text-left
-            text-sm text-app-text hover:bg-brand/10"
+                  className="card-editor-suggestion"
                 >
                   {word}
                 </button>
@@ -270,7 +262,7 @@ function CreateCard() {
         </div>
 
         <div
-          className="flex flex-col gap-2"
+          className="collection-field"
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               setShowMeaningSuggestions(false);
@@ -284,7 +276,7 @@ function CreateCard() {
         >
           <label
             htmlFor="card-meaning"
-            className="text-sm font-medium text-app-muted"
+            className="collection-label"
           >
             {t("cards.meaning")} *
           </label>
@@ -305,8 +297,7 @@ function CreateCard() {
               href={googleTranslateUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-fit text-xs font-medium
-      text-brand hover:underline"
+              className="card-editor-external-link"
             >
               {t("cards.checkTranslation")}
             </a>
@@ -326,8 +317,8 @@ function CreateCard() {
           )}
         </div>
 
-        <label className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-app-muted">
+        <label className="collection-field">
+          <span className="collection-label">
             {t("cards.deck")}
           </span>
 
@@ -349,8 +340,8 @@ function CreateCard() {
         </label>
 
         {form.deckId === "new" && !isEditing && (
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-app-muted">
+          <label className="collection-field">
+            <span className="collection-label">
               {t("decks.name")} *
             </span>
 
@@ -372,13 +363,10 @@ function CreateCard() {
           </p>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="collection-actions card-editor-actions">
           <button
             type="submit"
-            className="inline-flex items-center gap-2
-    rounded-xl border-0 bg-brand px-5 py-3
-    font-medium text-white hover:bg-brand-hover
-    disabled:opacity-50 disabled:cursor-not-allowed"
+            className="primary-button"
           >
             <Save size={18} />
             {t(isEditing ? "cards.saveChanges" : "cards.save")}
@@ -387,9 +375,7 @@ function CreateCard() {
           <button
             type="button"
             onClick={() => navigate("/decks")}
-            className="rounded-xl border border-solid
-              border-app-border bg-app-surface px-5 py-3
-              text-app-muted hover:bg-app-bg"
+            className="collection-secondary-button"
           >
             {t("cards.cancel")}
           </button>

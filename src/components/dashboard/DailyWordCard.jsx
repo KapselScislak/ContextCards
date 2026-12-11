@@ -3,15 +3,14 @@ import { useTranslation } from "react-i18next";
 import { Sparkles, SkipForward, LoaderCircle } from "lucide-react";
 
 import { SUPPORTED_LANGUAGES } from "../../constants/language";
-
 import {
   LEVELS,
   TYPES,
   loadVocabulary,
   selectDailyWord,
 } from "../../data/dailyWords";
-
 import DailyWordDetails from "./DailyWordDetails";
+import "./daily-word.css";
 
 const STORAGE_KEY = "contextcards-daily-word-settings";
 
@@ -31,7 +30,6 @@ function isTypeAvailable(level, type) {
 function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
     const validLanguage = SUPPORTED_LANGUAGES.some(
       (item) => item.code === saved?.language,
     );
@@ -52,13 +50,11 @@ function loadSettings() {
   } catch {
     return DEFAULT_SETTINGS;
   }
-
   return DEFAULT_SETTINGS;
 }
 
 function DailyWordContent({ language, level, type }) {
   const { t } = useTranslation();
-
   const [vocabulary, setVocabulary] = useState([]);
   const [item, setItem] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -75,11 +71,9 @@ function DailyWordContent({ language, level, type }) {
           type,
           controller.signal,
         );
-
         if (controller.signal.aborted) return;
 
         const selected = selectDailyWord(words, language, level, type);
-
         setVocabulary(words);
         setItem(selected);
       } catch (error) {
@@ -95,14 +89,12 @@ function DailyWordContent({ language, level, type }) {
     }
 
     loadWord();
-
     return () => controller.abort();
   }, [language, level, type]);
 
   function handleSkip() {
     try {
       const nextWord = selectDailyWord(vocabulary, language, level, type, true);
-
       setItem(nextWord);
     } catch (error) {
       console.error(error);
@@ -112,17 +104,8 @@ function DailyWordContent({ language, level, type }) {
 
   if (isLoading) {
     return (
-      <div
-        className="flex items-center justify-center
-        gap-3 py-12 text-app-muted"
-        role="status"
-      >
-        <LoaderCircle
-          size={24}
-          className="animate-spin text-brand
-            motion-reduce:animate-none"
-        />
-
+      <div className="daily-word-status" role="status">
+        <LoaderCircle size={24} className="animate-spin text-brand motion-reduce:animate-none" aria-hidden="true" />
         {t("dailyWord.loading")}
       </div>
     );
@@ -130,7 +113,7 @@ function DailyWordContent({ language, level, type }) {
 
   if (error) {
     return (
-      <p className="text-sm text-red-600" role="alert">
+      <p className="daily-word-status text-red-600" role="alert">
         {t(error)}
       </p>
     );
@@ -138,50 +121,24 @@ function DailyWordContent({ language, level, type }) {
 
   if (!item) {
     return (
-      <p className="py-6 text-sm text-app-muted">
-        {t(
-          vocabulary.length === 0
-            ? "dailyWord.noVocabulary"
-            : "dailyWord.exhausted",
-        )}
+      <p className="daily-word-status" role="status">
+        {t(vocabulary.length === 0 ? "dailyWord.noVocabulary" : "dailyWord.exhausted")}
       </p>
     );
   }
 
   return (
-    <div
-      className="flex flex-col gap-5 border-0
-      border-t border-solid border-app-border pt-5"
-    >
-      <div className="flex flex-wrap gap-2">
-        <span
-          className="rounded-lg bg-brand/10
-          px-3 py-1 text-xs font-medium text-brand"
-        >
-          {item.level}
-        </span>
-
-        <span
-          className="rounded-lg bg-app-bg
-          px-3 py-1 text-xs font-medium text-app-muted"
-        >
-          {t(`dailyWord.types.${item.type}`)}
-        </span>
+    <div className="daily-word-content">
+      <div className="daily-word-badges">
+        <span className="daily-word-level">{item.level}</span>
+        <span className="daily-word-type">{t(`dailyWord.types.${item.type}`)}</span>
       </div>
 
       <DailyWordDetails key={`${item.language}:${item.word}`} item={item} />
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="inline-flex items-center gap-2
-            rounded-xl border border-solid
-            border-app-border bg-app-surface px-4 py-3
-            text-sm font-medium text-app-muted
-            transition-colors hover:bg-app-bg hover:text-brand"
-        >
-          <SkipForward size={18} />
+      <div className="daily-word-actions">
+        <button type="button" onClick={handleSkip} className="daily-word-skip">
+          <SkipForward size={18} aria-hidden="true" />
           {t("dailyWord.skip")}
         </button>
       </div>
@@ -191,9 +148,7 @@ function DailyWordContent({ language, level, type }) {
 
 function DailyWordCard() {
   const { t } = useTranslation();
-
   const [settings, setSettings] = useState(loadSettings);
-
   const { language, level, type } = settings;
 
   useEffect(() => {
@@ -204,50 +159,24 @@ function DailyWordCard() {
     }
   }, [settings]);
 
-  const selectClass =
-    "w-full rounded-lg border border-solid " +
-    "border-app-border bg-app-surface px-3 py-2.5 text-sm " +
-    "text-app-text focus:border-brand focus:outline-none";
-
   return (
-    <section
-      className="flex flex-col gap-5 rounded-2xl
-      border border-solid border-app-border
-      bg-app-surface p-5 shadow-sm sm:p-6"
-    >
-      <header className="flex items-center gap-3">
-        <div
-          className="flex size-12 shrink-0 items-center
-          justify-center rounded-xl bg-brand/10 text-brand"
-        >
-          <Sparkles size={24} />
+    <section className="daily-word-card" aria-labelledby="daily-word-title">
+      <header className="daily-word-header">
+        <div className="daily-word-icon">
+          <Sparkles size={24} aria-hidden="true" />
         </div>
-
         <div>
-          <h2 className="text-xl font-semibold text-app-text">
-            {t("dailyWord.title")}
-          </h2>
-
-          <p className="text-sm text-app-muted">{t("dailyWord.description")}</p>
+          <h2 id="daily-word-title">{t("dailyWord.title")}</h2>
+          <p>{t("dailyWord.description")}</p>
         </div>
       </header>
 
-      <div
-        className="grid gap-3 sm:grid-cols-2
-        lg:grid-cols-3"
-      >
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="daily-language"
-            className="text-sm font-medium text-app-muted"
-          >
-            {t("vocabulary.learningLanguage")}
-          </label>
-
+      <div className={`daily-word-filters${language === "en" ? " daily-word-filters-english" : ""}`}>
+        <div className="daily-word-field">
+          <label htmlFor="daily-language">{t("vocabulary.learningLanguage")}</label>
           <select
             id="daily-language"
             value={language}
-            className={selectClass}
             onChange={(event) =>
               setSettings((previous) => ({
                 ...previous,
@@ -264,21 +193,13 @@ function DailyWordCard() {
           </select>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="daily-level"
-            className="text-sm font-medium text-app-muted"
-          >
-            {t("dailyWord.level")}
-          </label>
-
+        <div className="daily-word-field">
+          <label htmlFor="daily-level">{t("dailyWord.level")}</label>
           <select
             id="daily-level"
             value={level}
-            className={selectClass}
             onChange={(event) => {
               const nextLevel = event.target.value;
-
               setSettings((previous) => ({
                 ...previous,
                 level: nextLevel,
@@ -297,35 +218,19 @@ function DailyWordCard() {
         </div>
 
         {language === "en" && (
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="daily-type"
-              className="text-sm font-medium text-app-muted"
-            >
-              {t("dailyWord.type")}
-            </label>
-
+          <div className="daily-word-field">
+            <label htmlFor="daily-type">{t("dailyWord.type")}</label>
             <select
               id="daily-type"
               value={type}
-              className={selectClass}
               onChange={(event) =>
-                setSettings((previous) => ({
-                  ...previous,
-                  type: event.target.value,
-                }))
+                setSettings((previous) => ({ ...previous, type: event.target.value }))
               }
             >
               {TYPES.map((item) => (
-                <option
-                  key={item}
-                  value={item}
-                  disabled={!isTypeAvailable(level, item)}
-                >
+                <option key={item} value={item} disabled={!isTypeAvailable(level, item)}>
                   {t(`dailyWord.types.${item}`)}
-                  {!isTypeAvailable(level, item)
-                    ? ` — ${t("dailyWord.unavailable")}`
-                    : ""}
+                  {!isTypeAvailable(level, item) ? ` — ${t("dailyWord.unavailable")}` : ""}
                 </option>
               ))}
             </select>

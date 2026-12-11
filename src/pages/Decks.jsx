@@ -8,6 +8,7 @@ import { SUPPORTED_LANGUAGES } from "../constants/language";
 import PageHeader from "../components/PageHeader";
 import CreateCardLink from "../components/CreateCardLink";
 import DeckSection from "../components/decks/DeckSection";
+import "../styles/collections.css";
 
 const SORT_OPTIONS = [
   "default",
@@ -17,10 +18,7 @@ const SORT_OPTIONS = [
   "smallest",
 ];
 
-const inputClass =
-  "min-h-12 w-full rounded-xl border border-solid " +
-  "border-app-border bg-app-surface px-4 py-3 " +
-  "text-app-text focus:border-brand focus:outline-none";
+const inputClass = "collection-input";
 
 function Decks() {
   const { t, i18n } = useTranslation();
@@ -103,28 +101,23 @@ function Decks() {
         <button
           type="button"
           onClick={() => setShowForm((previous) => !previous)}
-          className="inline-flex items-center gap-2
-            rounded-xl border border-solid
-            border-app-border bg-app-surface
-            px-4 py-2.5 text-sm font-medium
-            text-app-text hover:bg-app-bg"
+          aria-expanded={showForm}
+          className="collection-secondary-button"
         >
           <Plus size={18} />
           {t("decks.create")}
         </button>
       </PageHeader>
 
-      <div className="flex flex-col gap-6">
+      <div className="collection-stack">
         {/* Tworzenie nowej talii */}
         {showForm && (
           <form
             onSubmit={handleCreateDeck}
-            className="flex flex-col gap-4 rounded-2xl
-              border border-solid border-app-border
-              bg-app-surface p-5"
+            className="collection-panel collection-create-form"
           >
-            <label className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-app-muted">
+            <label className="collection-field">
+              <span className="collection-label">
                 {t("decks.name")}
               </span>
 
@@ -138,14 +131,11 @@ function Decks() {
               />
             </label>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="collection-actions">
               <button
                 type="submit"
                 disabled={!name.trim()}
-                className="rounded-xl border-0
-                  bg-brand px-5 py-3 font-medium
-                  text-white hover:bg-brand-hover
-                  disabled:opacity-50"
+                className="primary-button"
               >
                 {t("decks.create")}
               </button>
@@ -156,10 +146,7 @@ function Decks() {
                   setShowForm(false);
                   setName("");
                 }}
-                className="rounded-xl border border-solid
-                  border-app-border bg-app-surface
-                  px-5 py-3 text-app-muted
-                  hover:bg-app-bg"
+                className="collection-secondary-button"
               >
                 {t("cards.cancel")}
               </button>
@@ -170,23 +157,17 @@ function Decks() {
         {/* Wyszukiwanie i filtrowanie talii */}
         {decks.length > 0 && (
           <section
-            className="grid min-w-0 grid-cols-1 gap-4 rounded-2xl
-    border border-solid border-app-border
-    bg-app-surface p-4 shadow-sm sm:p-5
-    xl:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)]
-    xl:items-end"
+            className="collection-panel deck-filters"
           >
-            <label className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-app-muted">
+            <label className="collection-field">
+              <span className="collection-label">
                 {t("decks.search")}
               </span>
 
-              <div className="relative">
+              <div className="collection-search">
                 <Search
                   size={20}
-                  className="pointer-events-none absolute
-                    left-4 top-1/2 -translate-y-1/2
-                    text-app-muted"
+                  className="collection-search-icon"
                 />
 
                 <input
@@ -194,19 +175,15 @@ function Decks() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder={t("decks.searchPlaceholder")}
-                  className="min-h-12 w-full rounded-xl
-                    border border-solid border-app-border
-                    bg-app-surface py-3 pl-12 pr-4
-                    text-app-text focus:border-brand
-                    focus:outline-none"
+                  className="collection-input collection-search-input"
                 />
               </div>
             </label>
 
-            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="deck-filter-options">
               {/* Filtrowanie według języka */}
-              <label className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-app-muted">
+              <label className="collection-field">
+                <span className="collection-label">
                   {t("decks.filterLanguage")}
                 </span>
 
@@ -226,8 +203,8 @@ function Decks() {
               </label>
 
               {/* Sortowanie talii */}
-              <label className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-app-muted">
+              <label className="collection-field">
+                <span className="collection-label">
                   {t("decks.sort")}
                 </span>
 
@@ -246,9 +223,7 @@ function Decks() {
             </div>
 
             <div
-              className="flex flex-wrap items-center
-  justify-between gap-3 border-0 border-t
-  border-solid border-app-border pt-3 xl:col-span-2"
+              className="deck-filter-footer"
             >
               <p aria-live="polite" className="text-sm text-app-muted">
                 {t("decks.results", {
@@ -261,10 +236,7 @@ function Decks() {
                 type="button"
                 onClick={resetFilters}
                 disabled={!search && language === "all" && sortBy === "default"}
-                className="flex items-center gap-2
-                  rounded-lg border-0 bg-transparent
-                  px-3 py-2 text-sm text-brand
-                  hover:bg-brand/10 disabled:opacity-40"
+                className="collection-text-button"
               >
                 <RotateCcw size={16} />
                 {t("decks.clearFilters")}
@@ -276,14 +248,11 @@ function Decks() {
         {/* Brak jakichkolwiek talii */}
         {decks.length === 0 && !showForm && (
           <div
-            className="flex flex-col items-center gap-4
-              rounded-2xl border border-solid
-              border-app-border bg-app-surface
-              p-10 text-center"
+            className="collection-empty"
           >
-            <Layers size={48} className="text-app-muted" />
+            <span className="collection-empty-icon"><Layers size={30} /></span>
 
-            <h2 className="text-xl font-semibold text-app-text">
+            <h2>
               {t("decks.emptyTitle")}
             </h2>
 
@@ -292,9 +261,7 @@ function Decks() {
             <button
               type="button"
               onClick={() => setShowForm(true)}
-              className="rounded-xl border-0 bg-brand
-                px-5 py-3 font-medium text-white
-                hover:bg-brand-hover"
+              className="primary-button"
             >
               {t("decks.create")}
             </button>
@@ -304,14 +271,11 @@ function Decks() {
         {/* Brak wyników wyszukiwania */}
         {decks.length > 0 && sortedDecks.length === 0 && (
           <div
-            className="flex flex-col items-center gap-4
-                rounded-2xl border border-solid
-                border-app-border bg-app-surface
-                p-8 text-center"
+            className="collection-empty"
           >
-            <Search size={40} className="text-app-muted" />
+            <span className="collection-empty-icon"><Search size={30} /></span>
 
-            <h2 className="text-lg font-semibold text-app-text">
+            <h2>
               {t("decks.noResults")}
             </h2>
 
@@ -322,10 +286,7 @@ function Decks() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-xl border-0
-                  bg-brand px-5 py-3
-                  font-medium text-white
-                  hover:bg-brand-hover"
+              className="primary-button"
             >
               {t("decks.clearFilters")}
             </button>
