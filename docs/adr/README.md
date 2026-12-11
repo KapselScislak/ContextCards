@@ -2,7 +2,7 @@
 
 [README projektu](../../README.md) · [Architektura](../architecture.md)
 
-ADR (Architecture Decision Record) zapisuje kontekst problemu, wybór, rozważane alternatywy i konsekwencje. Poniższe decyzje opisują obecny kod i przyjęty zakres projektu. Są retrospektywnym zapisem stanu implementacji, nie zapisem formalnych spotkań projektowych. Alternatywy opisują możliwe rozwiązania, nie funkcje wdrożone w projekcie.
+ADR (Architecture Decision Record) to zapis decyzji architektonicznych. Poniższe dokumenty przedstawiają najważniejsze decyzje podjęte podczas tworzenia ContextCards, ich uzasadnienie, możliwe alternatywy oraz konsekwencje zastosowanych rozwiązań.
 
 | Numer | Decyzja | Status |
 | --- | --- | --- |
