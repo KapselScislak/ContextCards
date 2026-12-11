@@ -95,20 +95,18 @@ function StudySession({
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
+    <div className="study-session">
+      <header className="study-session-header">
         <button
           type="button"
           onClick={handleExit}
-          className="flex items-center gap-2 border-0
-            bg-transparent text-sm text-app-muted
-            hover:text-brand"
+          className="study-text-button"
         >
           <ArrowLeft size={18} />
           {t("study.exit")}
         </button>
 
-        <h2 className="font-semibold text-app-text">{deckName}</h2>
+        <h2 className="study-session-title">{deckName}</h2>
       </header>
 
       {!isFinished && (
@@ -116,27 +114,23 @@ function StudySession({
           type="button"
           onClick={handleDirectionChange}
           title={t("study.changeDirection")}
-          className="flex w-full items-center
-      justify-between gap-3 rounded-xl
-      border border-solid border-app-border
-      bg-app-surface px-4 py-3 text-sm
-      text-app-text hover:bg-brand/5"
+          className="study-direction"
         >
           <span>
             {t("study.direction")}:{" "}
-            <span className="font-medium text-brand">
+            <span className="study-direction-value">
               {t(
                 direction === "word" ? "study.wordFirst" : "study.meaningFirst",
               )}
             </span>
           </span>
 
-          <ArrowLeftRight size={18} className="shrink-0 text-brand" />
+          <ArrowLeftRight size={18} className="study-direction-icon" />
         </button>
       )}
 
-      <div className="flex flex-col gap-2">
-        <div className="flex justify-between text-sm text-app-muted">
+      <div className="study-progress">
+        <div className="study-progress-label">
           <span>{t("study.progress")}</span>
 
           <span>
@@ -150,11 +144,10 @@ function StudySession({
           aria-valuenow={currentIndex}
           aria-valuemin={0}
           aria-valuemax={roundCards.length}
-          className="h-2 overflow-hidden rounded-full bg-app-border"
+          className="study-progress-track"
         >
           <div
-            className="h-full rounded-full bg-brand
-              transition-all duration-300"
+            className="study-progress-fill"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -180,12 +173,12 @@ function StudySession({
             hasNextCard={currentIndex < roundCards.length - 1}
           />
 
-          <div className="flex justify-between text-sm">
-            <span className="text-emerald-600">
+          <div className="study-counts">
+            <span className="study-known">
               {t("study.known")}: {knownCount}
             </span>
 
-            <span className="text-orange-600">
+            <span className="study-review">
               {t("study.review")}: {reviewCards.length}
             </span>
           </div>

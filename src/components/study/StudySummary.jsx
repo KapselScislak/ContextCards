@@ -33,29 +33,25 @@ function StudySummary({
 
   return (
     <section
-      className="flex min-w-0 flex-col items-center
-        gap-6 rounded-2xl border border-solid
-        border-app-border bg-app-surface
-        p-5 text-center shadow-sm sm:p-8"
+      className="study-panel study-summary"
     >
       <div
-        className="flex size-14 items-center justify-center
-          rounded-full bg-brand/10 text-brand"
+        className="study-icon study-summary-icon"
       >
         <Trophy size={30} />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <h2 className="text-2xl font-bold text-app-text">
+      <div className="study-summary-heading">
+        <h2 className="study-summary-title">
           {t("study.finished")}
         </h2>
 
-        <p className="text-app-muted">{deckName}</p>
+        <p className="study-summary-deck">{deckName}</p>
       </div>
 
       {/* Wykres pierścieniowy */}
-      <div className="relative h-64 w-full max-w-70">
-        <div className="h-full w-full" aria-hidden="true">
+      <div className="study-chart">
+        <div className="study-chart-inner" aria-hidden="true">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -82,10 +78,9 @@ function StudySummary({
         </div>
 
         <div
-          className="pointer-events-none absolute inset-0
-            flex flex-col items-center justify-center gap-1"
+          className="study-chart-center"
         >
-          <span className="text-4xl font-bold text-app-text">
+          <span className="study-chart-value">
             {percentage}%
           </span>
 
@@ -96,27 +91,23 @@ function StudySummary({
       </div>
 
       {/* Liczba znanych i nieznanych fiszek */}
-      <div className="grid w-full grid-cols-2 gap-4">
+      <div className="study-summary-grid">
         <div
-          className="flex flex-col items-center gap-2
-            rounded-xl bg-emerald-500/10 p-4
-            text-emerald-600"
+          className="study-result study-known"
         >
           <CheckCircle size={24} />
 
-          <span className="text-3xl font-bold">{knownCount}</span>
+          <span className="study-result-value">{knownCount}</span>
 
           <span className="text-sm font-medium">{t("study.known")}</span>
         </div>
 
         <div
-          className="flex flex-col items-center gap-2
-            rounded-xl bg-orange-500/10 p-4
-            text-orange-600"
+          className="study-result study-review"
         >
           <RotateCcw size={24} />
 
-          <span className="text-3xl font-bold">{reviewCount}</span>
+          <span className="study-result-value">{reviewCount}</span>
 
           <span className="text-sm font-medium">{t("study.review")}</span>
         </div>
@@ -127,15 +118,12 @@ function StudySummary({
       </p>
 
       {/* Przyciski */}
-      <div className="flex w-full flex-col gap-3">
+      <div className="study-summary-actions">
         {reviewCount > 0 && (
           <button
             type="button"
             onClick={onRepeat}
-            className="flex w-full items-center
-              justify-center gap-2 rounded-xl border-0
-              bg-brand px-5 py-3 font-medium text-white
-              hover:bg-brand-hover"
+            className="primary-button"
           >
             <RotateCcw size={18} />
             {t("study.repeatUnknown")} ({reviewCount})
@@ -145,9 +133,7 @@ function StudySummary({
         <button
           type="button"
           onClick={onRestart}
-          className="w-full rounded-xl border border-solid
-            border-app-border bg-app-surface px-5 py-3
-            font-medium text-app-text hover:bg-app-bg"
+          className="study-secondary-button"
         >
           {t("study.restart")}
         </button>
@@ -155,8 +141,7 @@ function StudySummary({
         <button
           type="button"
           onClick={onExit}
-          className="border-0 bg-transparent py-2
-            text-sm text-app-muted hover:text-brand"
+          className="study-text-button"
         >
           {t("study.back")}
         </button>

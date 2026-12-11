@@ -18,11 +18,7 @@ import {
 
 const SWIPE_THRESHOLD = 100;
 
-const faceClass =
-  "relative flex min-h-[300px] min-w-0 flex-col " +
-  "items-center justify-center gap-6 rounded-3xl " +
-  "border border-solid border-app-border " +
-  "bg-app-surface p-8 text-center shadow-sm";
+const faceClass = "study-flashcard-face";
 
 const faceStyle = {
   gridArea: "1 / 1",
@@ -174,25 +170,19 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
   ];
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="relative isolate overflow-x-clip px-2 py-4">
+    <div className="study-flashcard">
+      <div className="study-flashcard-stage">
         {/* Stos fiszek */}
         {hasNextCard && (
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute
-                inset-x-10 bottom-0 top-9
-                rounded-3xl border border-solid
-                border-app-border bg-app-surface opacity-50"
+              className="study-stack study-stack-back"
             />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute
-                inset-x-6 bottom-2 top-6
-                rounded-3xl border border-solid
-                border-app-border bg-app-surface opacity-80"
+              className="study-stack study-stack-front"
             />
           </>
         )}
@@ -224,9 +214,7 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
             perspective: "1000px",
             touchAction: "pan-y",
           }}
-          className="relative z-10 block w-full cursor-grab
-            select-none border-0 bg-transparent p-0
-            active:cursor-grabbing"
+          className="study-flashcard-button"
         >
           {/* Obrót całej fiszki w 3D */}
           <Motion.span
@@ -241,13 +229,13 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
             style={{
               transformStyle: "preserve-3d",
             }}
-            className="pointer-events-none relative grid w-full"
+            className="study-flashcard-inner"
           >
             {faces.map((face) => (
               <span
                 key={face.id}
                 aria-hidden={face.id === "word" ? showMeaning : !showMeaning}
-                className={faceClass}
+                className={`${faceClass} study-face-${face.id}`}
                 style={{
                   ...faceStyle,
                   transform: `rotateY(${face.rotation}deg)`,
@@ -257,15 +245,10 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
                 <Motion.span
                   aria-hidden="true"
                   style={{ opacity: knownOpacity }}
-                  className="pointer-events-none absolute inset-0
-                    rounded-3xl border-2 border-solid
-                    border-emerald-500 bg-emerald-500/10"
+                  className="study-swipe-overlay study-swipe-known"
                 >
                   <span
-                    className="absolute left-4 top-4 flex
-                      items-center gap-2 rounded-lg
-                      bg-emerald-500 px-3 py-2
-                      text-sm font-bold text-white"
+                    className="study-swipe-badge"
                   >
                     <Check size={18} />
                     {t("study.known")}
@@ -276,15 +259,10 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
                 <Motion.span
                   aria-hidden="true"
                   style={{ opacity: reviewOpacity }}
-                  className="pointer-events-none absolute inset-0
-                    rounded-3xl border-2 border-solid
-                    border-orange-500 bg-orange-500/10"
+                  className="study-swipe-overlay study-swipe-review"
                 >
                   <span
-                    className="absolute right-4 top-4 flex
-                      items-center gap-2 rounded-lg
-                      bg-orange-500 px-3 py-2
-                      text-sm font-bold text-white"
+                    className="study-swipe-badge"
                   >
                     <RotateCcw size={18} />
                     {t("study.review")}
@@ -293,23 +271,20 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
                 {/* Zawartość fiszki */}
                 <span
-                  className="relative text-xs font-semibold
-                    uppercase tracking-widest text-brand"
+                  className="study-face-label"
                 >
                   {face.label}
                 </span>
 
                 <span
-                  className="relative max-w-full wrap-break-word
-                    text-3xl font-bold text-app-text
-                    sm:text-4xl"
+                  className="study-face-text"
+                  lang={face.id === "word" ? card.language : undefined}
                 >
                   {face.text}
                 </span>
 
                 <span
-                  className="relative flex items-center gap-2
-                    text-sm text-app-muted"
+                  className="study-face-hint"
                 >
                   <RefreshCw size={16} />
                   {t("study.flip")}
@@ -322,8 +297,7 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
       {/* Wskazówki przeciągania */}
       <div
-        className="flex items-center justify-between
-          gap-3 text-xs text-app-muted"
+        className="study-swipe-hints"
       >
         <span className="flex items-center gap-1">
           <ArrowLeft size={16} />
@@ -337,18 +311,13 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
       </div>
 
       {/* Przyciski oceniania */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="study-answer-buttons">
         <button
           type="button"
           disabled={isLeaving}
           onClick={() => chooseAnswer(true)}
           aria-keyshortcuts="ArrowLeft"
-          className="flex items-center justify-center
-            gap-2 rounded-xl border-0
-            bg-emerald-500/10 px-4 py-4
-            font-medium text-emerald-600
-            hover:bg-emerald-500/20
-            disabled:opacity-50"
+          className="study-answer study-known"
         >
           <Check size={20} />
           {t("study.known")}
@@ -359,12 +328,7 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
           disabled={isLeaving}
           onClick={() => chooseAnswer(false)}
           aria-keyshortcuts="ArrowRight"
-          className="flex items-center justify-center
-            gap-2 rounded-xl border-0
-            bg-orange-500/10 px-4 py-4
-            font-medium text-orange-600
-            hover:bg-orange-500/20
-            disabled:opacity-50"
+          className="study-answer study-review"
         >
           <RotateCcw size={20} />
           {t("study.review")}
@@ -373,14 +337,11 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
       {/* Instrukcja obsługi klawiatury */}
       <div
-        className="hidden flex-wrap items-center
-          justify-center gap-x-5 gap-y-2
-          text-xs text-app-muted md:flex"
+        className="study-keyboard"
       >
         <span className="flex items-center gap-2">
           <kbd
-            className="rounded-md border border-solid
-              border-app-border bg-app-surface px-2 py-1"
+            className="study-key"
           >
             ←
           </kbd>
@@ -389,8 +350,7 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
         <span className="flex items-center gap-2">
           <kbd
-            className="rounded-md border border-solid
-              border-app-border bg-app-surface px-2 py-1"
+            className="study-key"
           >
             {t("study.spaceKey")}
           </kbd>
@@ -399,8 +359,7 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
 
         <span className="flex items-center gap-2">
           <kbd
-            className="rounded-md border border-solid
-              border-app-border bg-app-surface px-2 py-1"
+            className="study-key"
           >
             →
           </kbd>

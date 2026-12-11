@@ -206,6 +206,12 @@
     "emptyTitle": "Brak wyników nauki",
     "emptyDescription": "Ukończ pierwszą rundę nauki, aby zobaczyć swoje statystyki."
   },
+  "footer": {
+    "tagline": "Ucz się słów. Rozumiej kontekst. Rozwijaj swoje możliwości.",
+    "application": "Aplikacja",
+    "sources": "Źródła",
+    "project": "Projekt edukacyjny"
+  },
   "notFound": {
     "title": "404 — Nie znaleziono strony",
     "description": "Strona, której szukasz, nie istnieje.",

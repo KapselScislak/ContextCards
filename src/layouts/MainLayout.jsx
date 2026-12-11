@@ -1,4 +1,5 @@
 import SideBar from "../components/SideBar";
+import Footer from "../components/Footer";
 import { Outlet } from "react-router";
 
 function MainLayout() {
@@ -8,7 +9,11 @@ function MainLayout() {
 
       <main className="main-content">
         <div className="page-container">
-          <Outlet />
+          <div className="page-body">
+            <Outlet />
+          </div>
+
+          <Footer />
         </div>
       </main>
     </div>

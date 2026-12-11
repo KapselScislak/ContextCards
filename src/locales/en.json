@@ -206,6 +206,12 @@
     "emptyTitle": "No study results yet",
     "emptyDescription": "Complete your first study round to see your statistics."
   },
+  "footer": {
+    "tagline": "Learn words. Understand context. Expand your possibilities.",
+    "application": "Application",
+    "sources": "Sources",
+    "project": "Educational project"
+  },
   "notFound": {
     "title": "404 — Page not found",
     "description": "The page you're looking for doesn't exist.",
