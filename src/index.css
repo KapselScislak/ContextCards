@@ -2,6 +2,7 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+
 @theme inline {
   --color-brand: var(--color-primary);
   --color-brand-hover: var(--color-primary-hover);
@@ -10,11 +11,104 @@
   --color-app-text: var(--color-text);
   --color-app-muted: var(--color-text-muted);
   --color-app-border: var(--color-border);
+  --color-app-accent: var(--color-accent);
+  --color-app-primary-soft: var(--color-primary-soft);
+  --color-app-primary-text: var(--color-primary-text);
 }
+
+/* Modern Heritage â light theme */
+:root {
+  color-scheme: light;
+
+  --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
+  line-height: 1.5;
+
+  /* Shared palette */
+  --color-copper: #be7c4d;
+  --color-burgundy: #92140c;
+  --color-charcoal: #353238;
+  --color-terracotta: #be5a38;
+  --color-taupe: #c1b4ae;
+
+  /* Interface colors */
+  --color-primary: var(--color-burgundy);
+  --color-primary-hover: #741009;
+  --color-primary-soft: #f1e2d9;
+  --color-primary-text: var(--color-burgundy);
+  --color-on-primary: #ffffff;
+  --color-accent: var(--color-copper);
+  --color-on-accent: #211b18;
+  --color-focus: var(--color-burgundy);
+
+  --color-background: #eae3de;
+  --color-surface: #fcf9f6;
+  --color-text: var(--color-charcoal);
+  --color-text-muted: #6e625c;
+  --color-border: #d4c7be;
+  --color-success: #15803d;
+
+  /* Hero â intentionally dark in both themes */
+  --color-hero-bg: var(--color-charcoal);
+  --color-hero-text: #f3ece7;
+  --color-hero-muted: #d9cec7;
+  --color-hero-accent: #d8ab8b;
+
+  /* Shared dimensions */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --shadow-sm: 0 2px 6px rgb(53 50 56 / 0.05);
+  --shadow-hover: 0 6px 18px rgb(53 50 56 / 0.08);
+}
+
+/* Modern Heritage â dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #a42c22;
+  --color-primary-hover: #b53b30;
+  --color-primary-soft: #4a3835;
+  --color-primary-text: #d8ab8b;
+  --color-focus: #d8ab8b;
+
+  --color-background: #242228;
+  --color-surface: var(--color-charcoal);
+  --color-text: #f3ece7;
+  --color-text-muted: var(--color-taupe);
+  --color-border: #554b49;
+  --color-success: #6ee7b7;
+
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.15);
+  --shadow-hover: 0 6px 18px rgb(0 0 0 / 0.22);
+}
+
+/* Global styles â no Tailwind Preflight */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
 @layer base {
   h1,
   h2,
   h3,
+  h4,
   p {
     margin: 0;
   }
@@ -30,78 +124,36 @@
     cursor: pointer;
   }
 
+  button:disabled {
+    cursor: not-allowed;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
   }
 }
 
-/* Light mode */
-
-:root {
-  color-scheme: light;
-  font-family: Inter, system-ui, sans-serif;
-
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
-  --color-accent: #8b5cf6;
-  --color-success: #10b981;
-
-  --color-background: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-primary-soft: #eef2ff;
-  --color-primary-text: #4338ca;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-#root {
-  min-height: 100vh;
+/* Accessible keyboard focus */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
-/* Dark mode */
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
-  --color-accent: #a78bfa;
-  --color-success: #34d399;
-
-  --color-background: #0f172a;
-  --color-surface: #1e293b;
-  --color-text: #f1f5f9;
-  --color-text-muted: #94a3b8;
-  --color-border: #334155;
-  --color-primary-soft: rgba(99, 102, 241, 0.15);
-  --color-primary-text: #a5b4fc;
-
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+::selection {
+  background: var(--color-copper);
+  color: var(--color-on-accent);
 }
 
+/* Readable utility text colors in dark mode.
+   Brand backgrounds keep their own darker button color. */
 :root[data-theme="dark"] .text-brand,
 :root[data-theme="dark"] .hover\:text-brand:hover {
-  color: #a5b4fc;
+  color: var(--color-primary-text);
 }
 
-:root[data-theme="dark"] .text-emerald-600 {
+:root[data-theme="dark"] .text-emerald-600,
+:root[data-theme="dark"] .text-emerald-700 {
   color: #6ee7b7;
 }
 
@@ -109,13 +161,12 @@ body {
   color: #fdba74;
 }
 
-:root[data-theme="dark"] .text-red-600 {
-  color: #fca5a5;
-}
-:root[data-theme="dark"] .text-emerald-700 {
-  color: #6ee7b7;
-}
-
+:root[data-theme="dark"] .text-red-600,
 :root[data-theme="dark"] .text-red-700 {
   color: #fca5a5;
+}
+
+:root[data-theme="dark"] .text-rose-600,
+:root[data-theme="dark"] .hover\:text-rose-600:hover {
+  color: #fda4af;
 }
