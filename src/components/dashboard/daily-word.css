@@ -1,3 +1,5 @@
+/* Styl słówka dnia */
+
 .daily-word-card {
   display: flex;
   flex-direction: column;

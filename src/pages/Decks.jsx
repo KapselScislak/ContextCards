@@ -49,7 +49,6 @@ function Decks() {
     return matchesSearch && matchesLanguage;
   });
 
-  // Sortowanie kopii tablicy talii
   const sortedDecks = [...filteredDecks];
 
   switch (sortBy) {
