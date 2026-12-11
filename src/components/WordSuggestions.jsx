@@ -1,4 +1,3 @@
-// Lista podpowiedzi słów
 import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 function WordSuggestions({ suggestions, onSelect }) {

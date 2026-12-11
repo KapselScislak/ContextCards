@@ -323,7 +323,8 @@
   overflow-wrap: anywhere;
 }
 
-/* A decorative stack of flashcards, without image assets */
+/* Dekoracyjny stos fiszek */
+
 .hero-art {
   position: relative;
   width: 240px;

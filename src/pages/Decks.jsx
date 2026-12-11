@@ -37,7 +37,6 @@ function Decks() {
     return deck.name?.trim() || t("cards.defaultDeck");
   }
 
-  // Wyszukiwanie i filtrowanie całych talii
   const filteredDecks = decks.filter((deck) => {
     const matchesSearch = getDeckName(deck)
       .toLowerCase()
@@ -110,7 +109,6 @@ function Decks() {
       </PageHeader>
 
       <div className="collection-stack">
-        {/* Tworzenie nowej talii */}
         {showForm && (
           <form
             onSubmit={handleCreateDeck}
@@ -154,7 +152,6 @@ function Decks() {
           </form>
         )}
 
-        {/* Wyszukiwanie i filtrowanie talii */}
         {decks.length > 0 && (
           <section
             className="collection-panel deck-filters"
@@ -181,7 +178,6 @@ function Decks() {
             </label>
 
             <div className="deck-filter-options">
-              {/* Filtrowanie według języka */}
               <label className="collection-field">
                 <span className="collection-label">
                   {t("decks.filterLanguage")}
@@ -202,7 +198,6 @@ function Decks() {
                 </select>
               </label>
 
-              {/* Sortowanie talii */}
               <label className="collection-field">
                 <span className="collection-label">
                   {t("decks.sort")}
@@ -245,7 +240,6 @@ function Decks() {
           </section>
         )}
 
-        {/* Brak jakichkolwiek talii */}
         {decks.length === 0 && !showForm && (
           <div
             className="collection-empty"
@@ -268,7 +262,6 @@ function Decks() {
           </div>
         )}
 
-        {/* Brak wyników wyszukiwania */}
         {decks.length > 0 && sortedDecks.length === 0 && (
           <div
             className="collection-empty"
@@ -293,7 +286,6 @@ function Decks() {
           </div>
         )}
 
-        {/* Wyświetlanie całych talii */}
         {sortedDecks.map((deck) => (
           <DeckSection key={deck.id} deck={deck} />
         ))}

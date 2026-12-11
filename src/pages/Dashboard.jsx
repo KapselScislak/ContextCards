@@ -76,7 +76,6 @@ function Dashboard() {
       />
 
       <div className="dashboard-content">
-        {/* Powitanie */}
         <section className="dashboard-hero">
           <div className="hero-content">
             <span className="hero-eyebrow">{t("dashboard.heroLabel")}</span>
@@ -89,7 +88,6 @@ function Dashboard() {
             </Link>
           </div>
 
-          {/* Dekoracyjne fiszki — bez dodatkowej logiki */}
           <div className="hero-art" aria-hidden="true">
             <div className="hero-flashcard hero-flashcard-back" />
             <div className="hero-flashcard hero-flashcard-middle" />
@@ -104,7 +102,6 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Statystyki kolekcji */}
         <section>
           <h2 className="section-title">{t("statistics.collection")}</h2>
 
@@ -124,10 +121,8 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Słówko dnia */}
         <DailyWordCard />
 
-        {/* Szybkie akcje */}
         <section>
           <h2 className="section-title">{t("dashboard.quickActions")}</h2>
 

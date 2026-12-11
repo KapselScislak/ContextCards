@@ -1,4 +1,3 @@
-// Komponent przekazujący dane do kreatora fiszek
 
 import { Link } from "react-router";
 import { Plus } from "lucide-react";

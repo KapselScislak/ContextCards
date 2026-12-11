@@ -49,7 +49,6 @@ function StudySummary({
         <p className="study-summary-deck">{deckName}</p>
       </div>
 
-      {/* Wykres pierścieniowy */}
       <div className="study-chart">
         <div className="study-chart-inner" aria-hidden="true">
           <ResponsiveContainer width="100%" height="100%">
@@ -90,7 +89,6 @@ function StudySummary({
         </div>
       </div>
 
-      {/* Liczba znanych i nieznanych fiszek */}
       <div className="study-summary-grid">
         <div
           className="study-result study-known"
@@ -117,7 +115,6 @@ function StudySummary({
         {t("study.reviewedCards", { count: total })}
       </p>
 
-      {/* Przyciski */}
       <div className="study-summary-actions">
         {reviewCount > 0 && (
           <button

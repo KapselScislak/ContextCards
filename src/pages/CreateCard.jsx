@@ -1,4 +1,3 @@
-// Formularz do tworzenia fiszek
 
 import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";

@@ -53,7 +53,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
     };
   }, []);
 
-  // Ocenianie fiszki
   const chooseAnswer = useCallback(
     (known) => {
       if (leavingRef.current) return;
@@ -79,7 +78,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
     [reducedMotion, onAnswer, x],
   );
 
-  // Obsługa klawiatury
   useEffect(() => {
     function handleKeyDown(event) {
       const isSpace = event.code === "Space" || event.key === " ";
@@ -133,7 +131,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
     };
   }, [chooseAnswer, onFlip]);
 
-  // Obsługa przeciągania
   function handleDragEnd(event, info) {
     if (event.type === "pointercancel") return;
 
@@ -144,7 +141,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
     }
   }
 
-  // Obracanie fiszki po kliknięciu
   function handleClick(event) {
     if (leavingRef.current) return;
 
@@ -153,7 +149,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
     }
   }
 
-  // Przednia i tylna strona fiszki
   const faces = [
     {
       id: "word",
@@ -172,7 +167,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
   return (
     <div className="study-flashcard">
       <div className="study-flashcard-stage">
-        {/* Stos fiszek */}
         {hasNextCard && (
           <>
             <div
@@ -187,7 +181,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
           </>
         )}
 
-        {/* Przeciągana fiszka */}
         <Motion.button
           type="button"
           drag={isLeaving ? false : "x"}
@@ -216,7 +209,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
           }}
           className="study-flashcard-button"
         >
-          {/* Obrót całej fiszki w 3D */}
           <Motion.span
             initial={false}
             animate={{
@@ -241,7 +233,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
                   transform: `rotateY(${face.rotation}deg)`,
                 }}
               >
-                {/* Zielone oznaczenie */}
                 <Motion.span
                   aria-hidden="true"
                   style={{ opacity: knownOpacity }}
@@ -255,7 +246,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
                   </span>
                 </Motion.span>
 
-                {/* Pomarańczowe oznaczenie */}
                 <Motion.span
                   aria-hidden="true"
                   style={{ opacity: reviewOpacity }}
@@ -269,7 +259,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
                   </span>
                 </Motion.span>
 
-                {/* Zawartość fiszki */}
                 <span
                   className="study-face-label"
                 >
@@ -295,7 +284,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
         </Motion.button>
       </div>
 
-      {/* Wskazówki przeciągania */}
       <div
         className="study-swipe-hints"
       >
@@ -310,7 +298,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
         </span>
       </div>
 
-      {/* Przyciski oceniania */}
       <div className="study-answer-buttons">
         <button
           type="button"
@@ -335,7 +322,6 @@ function Flashcard({ card, showMeaning, onFlip, onAnswer, hasNextCard }) {
         </button>
       </div>
 
-      {/* Instrukcja obsługi klawiatury */}
       <div
         className="study-keyboard"
       >
